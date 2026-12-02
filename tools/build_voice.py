@@ -44,7 +44,7 @@ LINES = {
     'pressstart': 'Tap start to play!',
 }
 LINES_KO = {
-    'hello': '우리 파닉스 퍼즐 하자!',
+    'hello': '우리 같이 파닉스 퍼즐 해 볼까?',
     'howto': '조각을 끌어다가 꼭 맞는 자리에 놓아 봐!',
     'howto2': '그림을 다 맞추면 단어를 말해 보자!',
     'tryit': '이번엔 직접 해 봐!',          # '네 차례' is heard as '내 차례' (네/내 sound alike)
@@ -54,7 +54,7 @@ LINES_KO = {
     'great1': '잘했어!',
     'great2': '맞았어!',
     'great3': '정말 멋져!',
-    'goodtry': '괜찮아! 계속 해 보자!',
+    'goodtry': '괜찮아, 다음엔 잘할 수 있어!',
     'jump': '어려우면 점프 버튼을 눌러서 넘어가도 돼!',
     'hint': '이 조각은 여기야!',
     'oops': '앗, 거기가 아니야. 다른 자리에 놓아 봐!',

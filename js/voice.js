@@ -228,8 +228,8 @@ window.PP_VOICE = {
 "k:hello": [
 "k_hello.mp3",
 0.0,
-2.231,
-1.82
+1.768,
+1.927
 ],
 "k:howto": [
 "k_howto.mp3",
@@ -288,8 +288,8 @@ window.PP_VOICE = {
 "k:goodtry": [
 "k_goodtry.mp3",
 0.0,
-1.02,
-2.115
+1.684,
+2.345
 ],
 "k:jump": [
 "k_jump.mp3",
@@ -355,7 +355,7 @@ window.PP_VOICE = {
 "pressstart": "Tap start to play!"
 },
 "lines_ko": {
-"hello": "우리 파닉스 퍼즐 하자!",
+"hello": "우리 같이 파닉스 퍼즐 해 볼까?",
 "howto": "조각을 끌어다가 꼭 맞는 자리에 놓아 봐!",
 "howto2": "그림을 다 맞추면 단어를 말해 보자!",
 "tryit": "이번엔 직접 해 봐!",
@@ -365,7 +365,7 @@ window.PP_VOICE = {
 "great1": "잘했어!",
 "great2": "맞았어!",
 "great3": "정말 멋져!",
-"goodtry": "괜찮아! 계속 해 보자!",
+"goodtry": "괜찮아, 다음엔 잘할 수 있어!",
 "jump": "어려우면 점프 버튼을 눌러서 넘어가도 돼!",
 "hint": "이 조각은 여기야!",
 "oops": "앗, 거기가 아니야. 다른 자리에 놓아 봐!",
