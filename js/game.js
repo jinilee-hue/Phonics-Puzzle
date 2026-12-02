@@ -363,6 +363,7 @@
   /** one game: the next pictures from the deck, their stars from 0 */
   function dealGame() {
     G.order = nextSet(); G.idx = 0; G.levelStars = {}; G.jumps = 0; G.skipped = [];
+    praise.any = false; praise.run = 0;
     loadImg(G.order[0]);
   }
   async function enterGame(tok) {
@@ -843,6 +844,19 @@
     restartAnim(E.next, 'show');
     later(2600, () => { if (alive(tok) && E.next.classList.contains('show') && !G.listening) pointAt(E.next); });
   }
+  // praise only at the moments that matter (user 2026-12-02: "게임 중간에 독려를 너무 많이 하는것도 학습에 방해가 되는거 같아" — the
+  // phonics games' shared rule): the game's first word said right, then each time the words said right in a row reach 3
+  // (the count starts again from 0 after that, and after a word that didn't pass or was jumped). The picture's "You did it!"
+  // and the result's line stay (the end of a picture / a game). Every other word said right keeps its sound, burst, star
+  // and gold mic — only the praise voice is left out.
+  const praise = { any: false, run: 0 };
+  function praiseNow(ok) {
+    if (!ok) { praise.run = 0; return false; }
+    praise.run++;
+    if (!praise.any) { praise.any = true; return true; }
+    if (praise.run >= 3) { praise.run = 0; return true; }
+    return false;
+  }
   /** "Now you say it!" → up to two tries; never blocks the game. again = the child tapped the mic to try once more */
   async function speak(tok, mic, again) {
     const w = G.word.w;
@@ -858,7 +872,7 @@
           const r = mic.getBoundingClientRect();
           candyBurst(r.left + r.width / 2, r.top + r.height / 2, 0.7);
           earnStar(2);                                      // ★ the word said right
-          await S.say('t:great' + (1 + ((Math.random() * 3) | 0)));
+          if (praiseNow(true)) await S.say('t:great' + (1 + ((Math.random() * 3) | 0)));
           return;
         }
         if (v === null) { mic.remove(); E.word.querySelector('.jump')?.remove(); return; }   // can't judge: no word star (kit rule 5)
@@ -871,6 +885,7 @@
           if (!alive(tok)) return;
         }
       }
+      praiseNow(false);
       await S.say('t:goodtry');                            // the mic stays: a tap tries again
     } finally { G.listening = false; S.setListening(false); }
   }
@@ -934,7 +949,7 @@
   /** JUMP: skip saying this word — no word star — and go straight on to the next picture */
   function jumpWord(tok) {
     if (G.jumped || !alive(tok)) return;
-    G.jumped = true; G.jumps = (G.jumps || 0) + 1;
+    G.jumped = true; G.jumps = (G.jumps || 0) + 1; praiseNow(false);
     S.setListening(false);
     nextPicture();
   }
