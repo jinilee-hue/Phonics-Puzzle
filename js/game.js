@@ -878,6 +878,7 @@
   async function listenOnce(tok, mic, w, t) {
     mic.className = 'mic listen'; S.sfx('listen'); S.setListening(true);
     if (Q.has('fake')) { await wait(700); mic.className = 'mic think'; await wait(300); S.setListening(false); return fake.length ? fake.shift() : 'ok'; }
+    await wait(250);   // the tutor's line / chant just ended: let its last syllable leave the speaker (js/mic.js keeps every frame of the listen)
     const r = await Mic.listen({ waitMs: t ? 5000 : 4500, onLevel: v => mic.style.setProperty('--lv', v.toFixed(2)), aborted: () => !alive(tok) || G.jumped });
     S.setListening(false);
     if (!alive(tok) || r.kind === 'aborted') return 'unclear';
