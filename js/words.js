@@ -256,5 +256,1618 @@ window.PP_WORDS = {
     "A-SS.SO"
    ]
   }
+ ],
+ "lessons": [
+  {
+   "n": 1,
+   "pack": "FP.K.U1L1",
+   "resource_version": "7d84ed9274adfdba57845017f7d6dca290f3ed8dac92aa4b9ae97d7a096a2df2",
+   "unit": 1,
+   "lesson": 1,
+   "title": "Mm",
+   "letters": "Mm",
+   "sound": "m",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "mat",
+     "ko": "매트",
+     "ph": [
+      "m",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/mat.webp",
+     "act": [
+      "A-CR.UL",
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "meat",
+     "ko": "고기",
+     "ph": [
+      "m",
+      "iy",
+      "t"
+     ],
+     "img": "assets/pics/meat.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "mushroom",
+     "ko": "버섯",
+     "ph": [
+      "m",
+      "ah",
+      "sh",
+      "r",
+      "uw",
+      "m"
+     ],
+     "img": "assets/pics/mushroom.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "mirror",
+     "ko": "거울",
+     "ph": [
+      "m",
+      "ih",
+      "r",
+      "er"
+     ],
+     "img": "assets/pics/mirror.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "milk",
+     "ko": "우유",
+     "ph": [
+      "m",
+      "ih",
+      "l",
+      "k"
+     ],
+     "img": "assets/pics/milk.webp",
+     "act": [
+      "A-IN.LS",
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "mug",
+     "ko": "머그잔",
+     "ph": [
+      "m",
+      "ah",
+      "g"
+     ],
+     "img": "assets/pics/mug.webp",
+     "act": [
+      "A-IN.LS"
+     ]
+    },
+    {
+     "w": "mop",
+     "ko": "대걸레",
+     "ph": [
+      "m",
+      "aa",
+      "p"
+     ],
+     "img": "assets/pics/mop.webp",
+     "act": [
+      "A-IN.SI"
+     ]
+    },
+    {
+     "w": "man",
+     "ko": "남자",
+     "ph": [
+      "m",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/man.webp",
+     "act": [
+      "A-IN.SI"
+     ]
+    },
+    {
+     "w": "moon",
+     "ko": "달",
+     "ph": [
+      "m",
+      "uw",
+      "n"
+     ],
+     "img": "assets/pics/moon.webp",
+     "act": [
+      "A-IN.SI"
+     ]
+    },
+    {
+     "w": "mitt",
+     "ko": "야구 글러브",
+     "ph": [
+      "m",
+      "ih",
+      "t"
+     ],
+     "img": "assets/pics/mitt.webp",
+     "act": [
+      "A-IN.SI"
+     ]
+    },
+    {
+     "w": "map",
+     "ko": "지도",
+     "ph": [
+      "m",
+      "ae",
+      "p"
+     ],
+     "img": "assets/pics/map.webp",
+     "act": [
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "mouse",
+     "ko": "쥐",
+     "ph": [
+      "m",
+      "aw",
+      "s"
+     ],
+     "img": "assets/pics/mouse.webp",
+     "act": [
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "monkey",
+     "ko": "원숭이",
+     "ph": [
+      "m",
+      "ah",
+      "ng",
+      "k",
+      "iy"
+     ],
+     "img": "assets/pics/monkey.webp",
+     "act": [
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "mail",
+     "ko": "우편물",
+     "ph": [
+      "m",
+      "ey",
+      "l"
+     ],
+     "img": "assets/pics/mail.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "mask",
+     "ko": "가면",
+     "ph": [
+      "m",
+      "ae",
+      "s",
+      "k"
+     ],
+     "img": "assets/pics/mask.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "match",
+     "ko": "성냥",
+     "ph": [
+      "m",
+      "ae",
+      "ch"
+     ],
+     "img": "assets/pics/match.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "mice",
+     "ko": "쥐",
+     "ph": [
+      "m",
+      "ay",
+      "s"
+     ],
+     "img": "assets/pics/mice.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "mouth",
+     "ko": "입",
+     "ph": [
+      "m",
+      "aw",
+      "dh"
+     ],
+     "img": "assets/pics/mouth.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "pack": "FP.K.U1L2",
+   "resource_version": "b38ba546a7f421e2710f468a8af5779957b6314b19dde8fd9b72641ec7a83bb4",
+   "unit": 1,
+   "lesson": 2,
+   "title": "Short a",
+   "letters": "Aa",
+   "sound": "a",
+   "kind": "vowel",
+   "words": [
+    {
+     "w": "ant",
+     "ko": "개미",
+     "ph": [
+      "ae",
+      "n",
+      "t"
+     ],
+     "img": "assets/pics/ant.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IN.SI"
+     ]
+    },
+    {
+     "w": "apple",
+     "ko": "사과",
+     "ph": [
+      "ae",
+      "p",
+      "ah",
+      "l"
+     ],
+     "img": "assets/pics/apple.webp",
+     "act": [
+      "A-DC.TW",
+      "A-HN.TW",
+      "A-IN.LS",
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "ax",
+     "ko": "도끼",
+     "ph": [
+      "ae",
+      "k",
+      "s"
+     ],
+     "img": "assets/pics/ax.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IP.SW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "bag",
+     "ko": "봉투",
+     "ph": [
+      "b",
+      "ae",
+      "g"
+     ],
+     "img": "assets/pics/bag.webp",
+     "act": [
+      "A-IN.SI",
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "bat",
+     "ko": "야구방망이",
+     "ph": [
+      "b",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/bat.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "cab",
+     "ko": "택시",
+     "ph": [
+      "k",
+      "ae",
+      "b"
+     ],
+     "img": "assets/pics/cab.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "can",
+     "ko": "~할 수 있다",
+     "ph": [
+      "k",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/can.webp",
+     "act": [
+      "A-CR.BF",
+      "A-HW.RW",
+      "A-HW.UC",
+      "A-RT.",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "cap",
+     "ko": "(챙 달린) 모자",
+     "ph": [
+      "k",
+      "ae",
+      "p"
+     ],
+     "img": "assets/pics/cap.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "cat",
+     "ko": "고양이",
+     "ph": [
+      "k",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/cat.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IN.SI"
+     ]
+    },
+    {
+     "w": "fan",
+     "ko": "부채(선풍기)",
+     "ph": [
+      "f",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/fan.webp",
+     "act": [
+      "A-IN.SI",
+      "A-IP.SW"
+     ]
+    },
+    {
+     "w": "hat",
+     "ko": "모자",
+     "ph": [
+      "hh",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/hat.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "jam",
+     "ko": "잼",
+     "ph": [
+      "jh",
+      "ae",
+      "m"
+     ],
+     "img": "assets/pics/jam.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "pan",
+     "ko": "팬",
+     "ph": [
+      "p",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/pan.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "van",
+     "ko": "밴",
+     "ph": [
+      "v",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/van.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "pack": "FP.K.U1L3",
+   "resource_version": "61ba1771d14d4777afe4139d6552d6d2ed2370b4e5ed8af816f1638d9bcea792",
+   "unit": 1,
+   "lesson": 3,
+   "title": "Ss",
+   "letters": "Ss",
+   "sound": "s",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "saw",
+     "ko": "톱",
+     "ph": [
+      "s",
+      "ao"
+     ],
+     "img": "assets/pics/saw.webp",
+     "act": [
+      "A-DC.TW"
+     ]
+    },
+    {
+     "w": "seal",
+     "ko": "물개",
+     "ph": [
+      "s",
+      "iy",
+      "l"
+     ],
+     "img": "assets/pics/seal.webp",
+     "act": [
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "see",
+     "ko": "보다",
+     "ph": [
+      "s",
+      "iy"
+     ],
+     "img": "assets/pics/see.webp",
+     "act": [
+      "A-CR.BF",
+      "A-DC.LS",
+      "A-HW.RW",
+      "A-HW.UC",
+      "A-RT.",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "sink",
+     "ko": "싱크대",
+     "ph": [
+      "s",
+      "ih",
+      "ng",
+      "k"
+     ],
+     "img": "assets/pics/sink.webp",
+     "act": [
+      "A-HN.TW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "sip",
+     "ko": "홀짝이다",
+     "ph": [
+      "s",
+      "ih",
+      "p"
+     ],
+     "img": "assets/pics/sip.webp",
+     "act": [
+      "A-IN.LB"
+     ]
+    },
+    {
+     "w": "soap",
+     "ko": "비누",
+     "ph": [
+      "s",
+      "ow",
+      "p"
+     ],
+     "img": "assets/pics/soap.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "sock",
+     "ko": "양말",
+     "ph": [
+      "s",
+      "aa",
+      "k"
+     ],
+     "img": "assets/pics/sock.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "soup",
+     "ko": "수프",
+     "ph": [
+      "s",
+      "uw",
+      "p"
+     ],
+     "img": "assets/pics/soup.webp",
+     "act": [
+      "A-IN.LB"
+     ]
+    },
+    {
+     "w": "spoon",
+     "ko": "숟가락",
+     "ph": [
+      "s",
+      "p",
+      "uw",
+      "n"
+     ],
+     "img": "assets/pics/spoon.webp",
+     "act": [
+      "A-IN.LB"
+     ]
+    },
+    {
+     "w": "sun",
+     "ko": "해",
+     "ph": [
+      "s",
+      "ah",
+      "n"
+     ],
+     "img": "assets/pics/sun.webp",
+     "act": [
+      "A-HN.TW",
+      "A-SS.SO"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "pack": "FP.K.U1L4",
+   "resource_version": "f9205197a248310c305ad5cd8ef595014bd08c75d4b4d66db7852cd86ac04949",
+   "unit": 1,
+   "lesson": 4,
+   "title": "Tt",
+   "letters": "Tt",
+   "sound": "t",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "table",
+     "ko": "탁자",
+     "ph": [
+      "t",
+      "ey",
+      "b",
+      "ah",
+      "l"
+     ],
+     "img": "assets/pics/table.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "tail",
+     "ko": "꼬리",
+     "ph": [
+      "t",
+      "ey",
+      "l"
+     ],
+     "img": "assets/pics/tail.webp",
+     "act": [
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "ten",
+     "ko": "열의",
+     "ph": [
+      "t",
+      "eh",
+      "n"
+     ],
+     "img": "assets/pics/ten.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "tent",
+     "ko": "텐트",
+     "ph": [
+      "t",
+      "eh",
+      "n",
+      "t"
+     ],
+     "img": "assets/pics/tent.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "tie",
+     "ko": "넥타이",
+     "ph": [
+      "t",
+      "ay"
+     ],
+     "img": "assets/pics/tie.webp",
+     "act": [
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "tiger",
+     "ko": "호랑이",
+     "ph": [
+      "t",
+      "ay",
+      "g",
+      "er"
+     ],
+     "img": "assets/pics/tiger.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "toast",
+     "ko": "토스트",
+     "ph": [
+      "t",
+      "ow",
+      "s",
+      "t"
+     ],
+     "img": "assets/pics/toast.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "toe",
+     "ko": "발가락",
+     "ph": [
+      "t",
+      "ow"
+     ],
+     "img": "assets/pics/toe.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "toy",
+     "ko": "장난감",
+     "ph": [
+      "t",
+      "oy"
+     ],
+     "img": "assets/pics/toy.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "tub",
+     "ko": "욕조",
+     "ph": [
+      "t",
+      "ah",
+      "b"
+     ],
+     "img": "assets/pics/tub.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "turkey",
+     "ko": "칠면조",
+     "ph": [
+      "t",
+      "er",
+      "k",
+      "iy"
+     ],
+     "img": "assets/pics/turkey.webp",
+     "act": [
+      "A-DC.TW"
+     ]
+    },
+    {
+     "w": "turtle",
+     "ko": "거북",
+     "ph": [
+      "t",
+      "er",
+      "t",
+      "ah",
+      "l"
+     ],
+     "img": "assets/pics/turtle.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "pack": "FP.K.U1L5",
+   "resource_version": "4401afe2d75933fe5bcb8dc48a37bc2dfd9052721cc0cb934403ed8d4cfd4627",
+   "unit": 1,
+   "lesson": 5,
+   "title": "Pp",
+   "letters": "Pp",
+   "sound": "p",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "paint",
+     "ko": "물감",
+     "ph": [
+      "p",
+      "ey",
+      "n",
+      "t"
+     ],
+     "img": "assets/pics/paint.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "pat",
+     "ko": "쓰다듬다",
+     "ph": [
+      "p",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/pat.webp",
+     "act": [
+      "A-CR.BF",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "peach",
+     "ko": "복숭아",
+     "ph": [
+      "p",
+      "iy",
+      "ch"
+     ],
+     "img": "assets/pics/peach.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "pencil",
+     "ko": "연필",
+     "ph": [
+      "p",
+      "eh",
+      "n",
+      "s",
+      "ah",
+      "l"
+     ],
+     "img": "assets/pics/pencil.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "pie",
+     "ko": "파이",
+     "ph": [
+      "p",
+      "ay"
+     ],
+     "img": "assets/pics/pie.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "pop",
+     "ko": "펑 터지다",
+     "ph": [
+      "p",
+      "aa",
+      "p"
+     ],
+     "img": "assets/pics/pop.webp",
+     "act": [
+      "A-IN.LB",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "pot",
+     "ko": "냄비",
+     "ph": [
+      "p",
+      "aa",
+      "t"
+     ],
+     "img": "assets/pics/pot.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IN.LB"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "pack": "FP.K.U2L1",
+   "resource_version": "511b02e808d0a6d50d0bd83372e14dfc57ae1bef250f4ce865b31f5c1070f651",
+   "unit": 2,
+   "lesson": 1,
+   "title": "Nn",
+   "letters": "Nn",
+   "sound": "n",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "nail",
+     "ko": "못",
+     "ph": [
+      "n",
+      "ey",
+      "l"
+     ],
+     "img": "assets/pics/nail.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "nap",
+     "ko": "낮잠",
+     "ph": [
+      "n",
+      "ae",
+      "p"
+     ],
+     "img": "assets/pics/nap.webp",
+     "act": [
+      "A-CA.FC",
+      "A-CR.BF",
+      "A-DC.LS",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "nest",
+     "ko": "둥지",
+     "ph": [
+      "n",
+      "eh",
+      "s",
+      "t"
+     ],
+     "img": "assets/pics/nest.webp",
+     "act": [
+      "A-HN.TW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "net",
+     "ko": "그물",
+     "ph": [
+      "n",
+      "eh",
+      "t"
+     ],
+     "img": "assets/pics/net.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "nose",
+     "ko": "코",
+     "ph": [
+      "n",
+      "ow",
+      "z"
+     ],
+     "img": "assets/pics/nose.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "nut",
+     "ko": "견과",
+     "ph": [
+      "n",
+      "ah",
+      "t"
+     ],
+     "img": "assets/pics/nut.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "pack": "FP.K.U2L2",
+   "resource_version": "d7373bce04ce329e94a302777ba001847fa8362a6221ec0db82b2fbfe1318899",
+   "unit": 2,
+   "lesson": 2,
+   "title": "Short i",
+   "letters": "Ii",
+   "sound": "i",
+   "kind": "vowel",
+   "words": [
+    {
+     "w": "big",
+     "ko": "큰",
+     "ph": [
+      "b",
+      "ih",
+      "g"
+     ],
+     "img": "assets/pics/big.webp",
+     "act": [
+      "A-CR.BF",
+      "A-HW.RW",
+      "A-HW.UC",
+      "A-RT.",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "fin",
+     "ko": "지느러미",
+     "ph": [
+      "f",
+      "ih",
+      "n"
+     ],
+     "img": "assets/pics/fin.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "fish",
+     "ko": "물고기",
+     "ph": [
+      "f",
+      "ih",
+      "sh"
+     ],
+     "img": "assets/pics/fish.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "hit",
+     "ko": "치다",
+     "ph": [
+      "hh",
+      "ih",
+      "t"
+     ],
+     "img": "assets/pics/hit.webp",
+     "act": [
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "inch",
+     "ko": "인치",
+     "ph": [
+      "ih",
+      "n",
+      "ch"
+     ],
+     "img": "assets/pics/inch.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "ink",
+     "ko": "잉크",
+     "ph": [
+      "ih",
+      "ng",
+      "k"
+     ],
+     "img": "assets/pics/ink.webp",
+     "act": [
+      "A-HN.TW"
+     ]
+    },
+    {
+     "w": "lip",
+     "ko": "입술",
+     "ph": [
+      "l",
+      "ih",
+      "p"
+     ],
+     "img": "assets/pics/lip.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "pin",
+     "ko": "핀",
+     "ph": [
+      "p",
+      "ih",
+      "n"
+     ],
+     "img": "assets/pics/pin.webp",
+     "act": [
+      "A-CA.FC",
+      "A-DC.TW",
+      "A-HN.TW",
+      "A-HW.UC",
+      "A-IN.BI",
+      "A-RT.",
+      "A-SS.SO",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "sit",
+     "ko": "앉다",
+     "ph": [
+      "s",
+      "ih",
+      "t"
+     ],
+     "img": "assets/pics/sit.webp",
+     "act": [
+      "A-CR.BF",
+      "A-DC.LS",
+      "A-IN.BI",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "tip",
+     "ko": "조언",
+     "ph": [
+      "t",
+      "ih",
+      "p"
+     ],
+     "img": "assets/pics/tip.webp",
+     "act": [
+      "A-CA.FC",
+      "A-IN.BI"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "pack": "FP.K.U2L3",
+   "resource_version": "4802e806e7c1c63a8020f12a514a9b0ea6474db4a9ee7d4b3a60f0d4dbbcffd1",
+   "unit": 2,
+   "lesson": 3,
+   "title": "Cc",
+   "letters": "Cc",
+   "sound": "c",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "cake",
+     "ko": "케이크",
+     "ph": [
+      "k",
+      "ey",
+      "k"
+     ],
+     "img": "assets/pics/cake.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IN.LB",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "can",
+     "ko": "깡통",
+     "ph": [
+      "k",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/can.webp",
+     "act": [
+      "A-CA.FC",
+      "A-DC.TW",
+      "A-IN.BI"
+     ]
+    },
+    {
+     "w": "cap",
+     "ko": "(챙 달린) 모자",
+     "ph": [
+      "k",
+      "ae",
+      "p"
+     ],
+     "img": "assets/pics/cap.webp",
+     "act": [
+      "A-CR.BF",
+      "A-DC.LS",
+      "A-IN.BI"
+     ]
+    },
+    {
+     "w": "car",
+     "ko": "자동차",
+     "ph": [
+      "k",
+      "aa",
+      "r"
+     ],
+     "img": "assets/pics/car.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "cat",
+     "ko": "고양이",
+     "ph": [
+      "k",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/cat.webp",
+     "act": [
+      "A-CA.FC",
+      "A-CR.BF",
+      "A-DC.LS",
+      "A-HN.TW",
+      "A-HW.UC",
+      "A-IN.BI",
+      "A-IP.RW",
+      "A-RT.",
+      "A-SS.SO",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "comb",
+     "ko": "빗",
+     "ph": [
+      "k",
+      "ow",
+      "m"
+     ],
+     "img": "assets/pics/comb.webp",
+     "act": [
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "cook",
+     "ko": "요리사",
+     "ph": [
+      "k",
+      "uh",
+      "k"
+     ],
+     "img": "assets/pics/cook.webp",
+     "act": [
+      "A-IN.LB"
+     ]
+    },
+    {
+     "w": "cow",
+     "ko": "소",
+     "ph": [
+      "k",
+      "aw"
+     ],
+     "img": "assets/pics/cow.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "cup",
+     "ko": "컵",
+     "ph": [
+      "k",
+      "ah",
+      "p"
+     ],
+     "img": "assets/pics/cup.webp",
+     "act": [
+      "A-DC.TW",
+      "A-HN.TW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "cut",
+     "ko": "자르다",
+     "ph": [
+      "k",
+      "ah",
+      "t"
+     ],
+     "img": "assets/pics/cut.webp",
+     "act": [
+      "A-IN.LB"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "pack": "FP.K.U2L4",
+   "resource_version": "f2d77f9ffdc4abf4d0e5474c39c53380706c5ea9081b20d069ae72a60e285dbe",
+   "unit": 2,
+   "lesson": 4,
+   "title": "Ff",
+   "letters": "Ff",
+   "sound": "f",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "fan",
+     "ko": "부채(선풍기)",
+     "ph": [
+      "f",
+      "ae",
+      "n"
+     ],
+     "img": "assets/pics/fan.webp",
+     "act": [
+      "A-CA.FC",
+      "A-CR.BF",
+      "A-DC.TW",
+      "A-HN.TW",
+      "A-IN.BI",
+      "A-IN.LB",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "fat",
+     "ko": "뚱뚱한",
+     "ph": [
+      "f",
+      "ae",
+      "t"
+     ],
+     "img": "assets/pics/fat.webp",
+     "act": [
+      "A-CA.FC",
+      "A-IN.BI",
+      "A-RT.",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "feather",
+     "ko": "깃털",
+     "ph": [
+      "f",
+      "eh",
+      "dh",
+      "er"
+     ],
+     "img": "assets/pics/feather.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "fin",
+     "ko": "지느러미",
+     "ph": [
+      "f",
+      "ih",
+      "n"
+     ],
+     "img": "assets/pics/fin.webp",
+     "act": [
+      "A-DC.LS"
+     ]
+    },
+    {
+     "w": "fish",
+     "ko": "물고기",
+     "ph": [
+      "f",
+      "ih",
+      "sh"
+     ],
+     "img": "assets/pics/fish.webp",
+     "act": [
+      "A-HN.TW",
+      "A-RT.",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "fit",
+     "ko": "들어가다",
+     "ph": [
+      "f",
+      "ih",
+      "t"
+     ],
+     "img": "assets/pics/fit.webp",
+     "act": [
+      "A-CA.FC",
+      "A-CR.BF",
+      "A-DC.LS",
+      "A-IN.BI",
+      "A-RT.",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "foot",
+     "ko": "발",
+     "ph": [
+      "f",
+      "uh",
+      "t"
+     ],
+     "img": "assets/pics/foot.webp",
+     "act": [
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "fork",
+     "ko": "포크",
+     "ph": [
+      "f",
+      "ao",
+      "r",
+      "k"
+     ],
+     "img": "assets/pics/fork.webp",
+     "act": [
+      "A-DC.TW",
+      "A-IP.RW"
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "pack": "FP.K.U2L5",
+   "resource_version": "e09dfad6bfab44bbd162656d85cb4970d87a963c4d9974de6481169b0a622412",
+   "unit": 2,
+   "lesson": 5,
+   "title": "Dd",
+   "letters": "Dd",
+   "sound": "d",
+   "kind": "consonant",
+   "words": [
+    {
+     "w": "dad",
+     "ko": "아빠",
+     "ph": [
+      "d",
+      "ae",
+      "d"
+     ],
+     "img": "assets/pics/dad.webp",
+     "act": [
+      "A-CA.FC",
+      "A-CR.BF",
+      "A-IN.BI",
+      "A-RT.",
+      "A-WB.TB"
+     ]
+    },
+    {
+     "w": "desk",
+     "ko": "책상",
+     "ph": [
+      "d",
+      "eh",
+      "s",
+      "k"
+     ],
+     "img": "assets/pics/desk.webp",
+     "act": [
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "dig",
+     "ko": "파다",
+     "ph": [
+      "d",
+      "ih",
+      "g"
+     ],
+     "img": "assets/pics/dig.webp",
+     "act": [
+      "A-IN.LB",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "dip",
+     "ko": "담그다",
+     "ph": [
+      "d",
+      "ih",
+      "p"
+     ],
+     "img": "assets/pics/dip.webp",
+     "act": [
+      "A-CA.FC",
+      "A-DC.LS",
+      "A-IN.BI"
+     ]
+    },
+    {
+     "w": "dog",
+     "ko": "개",
+     "ph": [
+      "d",
+      "ao",
+      "g"
+     ],
+     "img": "assets/pics/dog.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "doll",
+     "ko": "인형",
+     "ph": [
+      "d",
+      "aa",
+      "l"
+     ],
+     "img": "assets/pics/doll.webp",
+     "act": [
+      "A-HN.TW",
+      "A-IP.RW"
+     ]
+    },
+    {
+     "w": "door",
+     "ko": "문",
+     "ph": [
+      "d",
+      "ao",
+      "r"
+     ],
+     "img": "assets/pics/door.webp",
+     "act": [
+      "A-DC.TW",
+      "A-HN.TW",
+      "A-SS.SO"
+     ]
+    },
+    {
+     "w": "dry",
+     "ko": "마른",
+     "ph": [
+      "d",
+      "r",
+      "ay"
+     ],
+     "img": "assets/pics/dry.webp",
+     "act": [
+      "A-RT."
+     ]
+    },
+    {
+     "w": "duck",
+     "ko": "오리",
+     "ph": [
+      "d",
+      "ah",
+      "k"
+     ],
+     "img": "assets/pics/duck.webp",
+     "act": [
+      "A-HN.TW",
+      "A-SS.SO"
+     ]
+    }
+   ]
+  }
  ]
 };

@@ -1,7 +1,9 @@
 /* Phonics Puzzle — sound: word / letter-sound clips from the lesson pack (js/voice.js + base64 js/voice-data.js, so
  * file:// plays), synthesized effects, the background music loop (js/bgm-data.js). Tutor lines (t:/k:) come with the
  * phonics-api voice (tools/build_voice.py); A.say() on a key that is not there just resolves.
- * Keys: 'w:word', 's:m' (letter sound), 't:x' English line ('k:x' its Korean take when lang = 'ko').
+ * Keys: 'w:word', 's:m' (letter sound: s:a, s:t … for Lessons 2-10), 't:x' English line ('k:x' its Korean take when
+ * lang = 'ko'). Lesson 1's words and the tutor lines are in voice-data.js; the Lesson 2-10 clips are fetched from
+ * assets/voice/ when their lesson starts (A.preload).
  */
 (function () {
   'use strict';
@@ -26,7 +28,7 @@
     analyser = ctx.createAnalyser(); analyser.fftSize = 512; levelBuf = new Float32Array(analyser.fftSize); voiceBus.connect(analyser);
     sfxBus = ctx.createGain(); sfxBus.gain.value = 0.5; sfxBus.connect(master);
     musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
-    setTimeout(() => Object.keys(V.clips).forEach(k => decode(k)), 50);
+    setTimeout(() => Object.keys(V.clips).forEach(k => { if (DATA[k]) decode(k); }), 50);
     return ctx;
   };
   function b64(s) { const bin = atob(s); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
@@ -37,6 +39,7 @@
     const src = DATA[key] ? Promise.resolve(b64(DATA[key])) : fetch('assets/voice/' + c[0]).then(r => r.arrayBuffer());
     const p = src.then(ab => A.ctx.decodeAudioData(ab)).catch(() => null);
     buffers.set(key, p);
+    p.then(b => { if (!b && buffers.get(key) === p) buffers.delete(key); });   // a failed fetch is tried again next time
     return p;
   }
   A.resolve = key => (A.lang === 'ko' && key.startsWith('t:') && V.clips['k:' + key.slice(2)]) ? 'k:' + key.slice(2) : key;
@@ -73,8 +76,10 @@
     }
     return my === seqTok;
   };
-  /** "/m/ /m/ monkey" */
-  A.chant = word => A.seq(['s:m', 0.12, 's:m', 0.2, 'w:' + word], 0.05);
+  /** clips ready before they are needed (a lesson's words + its sound); no-op before the first tap (no audio context) */
+  A.preload = keys => { if (A.ctx) keys.forEach(k => decode(k)); };
+  /** "/m/ /m/ monkey" — the lesson's sound (snd: 'm', 'a', 's' …) twice, then the word */
+  A.chant = (word, snd = 'm') => A.seq(['s:' + snd, 0.12, 's:' + snd, 0.2, 'w:' + word], 0.05);
   function stopCur() { if (cur) { try { cur.onended = null; cur.stop(); } catch (e) { /* done */ } cur = null; talk(-1); } }
   A.stopVoice = function () { voiceTok++; seqTok++; stopCur(); };
   /** 0..1 loudness of the voice playing right now (the tutor's mouth follows it) */

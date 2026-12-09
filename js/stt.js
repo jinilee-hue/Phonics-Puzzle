@@ -45,10 +45,15 @@
       setTimeout(() => { if (waiting.delete(id)) res(null); }, ms);
     });
   }
-  const words = s => (String(s).toLowerCase().match(/[a-z]+/g) || []);
+  const words = s => (String(s).toLowerCase().match(/[a-z0-9]+/g) || []);   // (digits: whisper writes "ten" as 10)
   const SAME = { meat: ['meet'], mitt: ['mit', 'mitts'], mouse: ['mouses'], mice: [], mail: ['mails', 'male'], mask: ['masks'], mat: ['mats', 'matt'], match: ['matches'], mouth: ['mouths'], man: ['men'], monkey: ['monkeys'], mushroom: ['mushrooms'], mirror: ['mirrors', 'mira', 'mirra', 'miro', 'mirro'], moon: ['moons'], milk: ['milks'], mug: ['mugs', 'muck', 'mugg'], map: ['maps'], mop: ['mops'],
     mat: ['matt', 'mats'], mail: ['male', 'mails'], mask: ['masks'], match: ['matches'], mice: ['mise'], mouth: ['mouths'] };
-  const said = (w, text) => { const ws = words(text); return ws.includes(w) || (SAME[w] || []).some(x => ws.includes(x)); };
+  // Lessons 2-10 (2026-12-08): the ways whisper writes these words (homophones, digits); a plural counts too (below)
+  Object.assign(SAME, { ant: ['aunt'], ax: ['axe', 'acts'], cab: ['kab'], cat: ['kat'], see: ['sea', 'c', 'si'], seal: ['seel'],
+    sun: ['son'], sink: ['sync'], tail: ['tale'], ten: ['10'], tie: ['thai'], toe: ['tow'], pie: ['pi'],
+    nose: ['knows', 'noes'], nail: ['nale'], nut: ['nutt'], fin: ['finn'], lip: ['lipp'], cow: ['kau'],
+    cook: ['kook'], dry: ['dri'], doll: ['dahl'], door: ['dor'] });
+  const said = (w, text) => { const ws = words(text); return ws.includes(w) || ws.includes(w + 's') || ws.includes(w + 'es') || (SAME[w] || []).some(x => ws.includes(x)); };
 
   STT.judge = async function (pcm16k, target, rivals) {
     if (STT.state === 'loading') await STT.whenReady(20000);

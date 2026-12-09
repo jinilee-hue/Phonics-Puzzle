@@ -1,11 +1,13 @@
 /* Phonics Puzzle — the game.
  * Title (logo drop + float + glint, twinkling stars, slow room drift with pointer parallax, START shine, tapping hand) →
  * START: sparkle burst, the logo lifts away → game screen (frame + sparkle comets,
- * HUD pop, tray slides in) → a game = 3 pictures from the lesson pack FP.K.U1L1 (every m-word with a picture, dealt from
- * a per-device deck) at the current level; the levels cut ever more pieces (LEVELS: 2x2 … 5x4) and are never picked — a
- * good game (2+ stars a picture) moves up, two poor ones in a row move down. Each puzzle: the picture shows and its word is said, it breaks
+ * HUD pop, tray slides in) → a game = 3 pictures from the current lesson (FPR K Lessons 1-10, js/words.js: every word of
+ * the lesson's sound with a picture, dealt from a per-device deck) at the current level; the levels cut ever more pieces
+ * (LEVELS: 2x2 … 5x4) and are never picked — a good game (2+ stars a picture) moves up, past the last level on to the next
+ * lesson at 2x2 again, two poor ones in a row move down. Each puzzle: the picture shows and its word is said, it breaks
  * into pieces that fly into the PIECES tray, the child drags them onto the faint picture (snap = colour burst, stars,
- * notes, +100). Done: the seams vanish, the word shows with its m in pink and "/m/ /m/ word" is chanted (pack audio),
+ * notes, +100). Done: the seams vanish, the word shows with the lesson's letter in pink and "/m/ /m/ word" (the lesson's
+ * sound) is chanted (pack audio),
  * then the child SAYS the word (mic opened once at START): the company phonics-api judges it when this device has a key
  * (title, top left; same judging as Eye Catch), else the on-device whisper; right = gold mic + bonus, two misses = "good
  * try" — never a dead end. Then Next. After 3 pictures: the result card (LEVEL UP! / GOOD TRY! / ALL CLEAR! at the top).
@@ -15,13 +17,28 @@
   'use strict';
   const $ = s => document.querySelector(s);
   const app = $('#app'), stage = $('#stage'), S = window.Sound, Q = new URLSearchParams(location.search);
-  const PACK = window.PP_WORDS, WORDS = PACK.words, IW = PACK.size[0], IH = PACK.size[1];
+  const PACK = window.PP_WORDS, IW = PACK.size[0], IH = PACK.size[1];
+  // the learning levels = FPR K Lessons 1-10 (user 2026-12-08: "lesson10까지는 이어서 할수 있게"; js/words.js from
+  // tools/build_pics.py): each has its sound (m, short a, s …), its letters for the screen (Mm, Aa …) and its words.
+  // WORDS = the lesson being played; ALLW = every word of every lesson (stickers, the wall, the judge's table)
+  const LESSONS = PACK.lessons && PACK.lessons.length ? PACK.lessons
+    : [{ n: 1, pack: PACK.pack, title: PACK.title, letters: 'Mm', sound: PACK.sound || 'm', kind: 'consonant', words: PACK.words }];
+  const LAST = LESSONS.length;
+  const lessonOf = n => LESSONS[Math.min(LAST, Math.max(1, Math.round(+n) || 1)) - 1];
+  const ALLW = new Map();
+  LESSONS.forEach(L => L.words.forEach(w => { if (!ALLW.has(w.w)) ALLW.set(w.w, w); }));
+  let LES = LESSONS[0], WORDS = LES.words;
+  /** a word with the lesson's letter in pink: a consonant lesson's first letter, a short-vowel lesson's vowel (c<b>a</b>t) */
+  function marked(w, L) {
+    const i = L.kind === 'vowel' ? Math.max(0, w.indexOf(L.sound)) : 0;
+    return `${w.slice(0, i)}<b>${w[i]}</b>${w.slice(i + 1)}`;
+  }
   // the game levels (user 2026-11-22: "계속 쪼개지는 퍼즐 갯수가 늘어난다"): more pieces each step — add a row to go further
   // (5x4 on a 1024 x 768 screen: a piece's body is 94 x 98 px on the board; the tray shows every cut's pieces ~100 px wide)
   const LEVELS = [{ cols: 2, rows: 2 }, { cols: 3, rows: 2 }, { cols: 3, rows: 3 }, { cols: 4, rows: 3 }, { cols: 4, rows: 4 }, { cols: 5, rows: 4 }];
   const PER = 3;                                                      // pictures in one game
   const FAST = Q.has('fast');
-  const PH = Object.fromEntries(WORDS.map(w => [w.w, w.ph]));        // expected phonemes (pack + server G2P)
+  const PH = Object.fromEntries([...ALLW.values()].map(w => [w.w, w.ph]));   // expected phonemes (pack + server G2P)
   const fake = [];                                                    // ?fake=1 (QA): verdicts instead of the mic
   const E = {
     logoWrap: $('#logoWrap'), start: $('#btnStart'), titleHand: $('#titleHand'), gameLogo: $('#gameLogo'),
@@ -31,7 +48,7 @@
     score: $('#score'), level: $('#boardTabTxt'), hudL: $('.hud-left'), sys: $('.sys:not(.sys-left)'),
     clear: $('#clear'), clearTitle: $('#clearTitle'), clearPics: $('#clearPics'), go: $('#btnGo'), goTxt: $('#goTxt'),
   };
-  const G = { screen: 'title', tok: 0, order: [], level: 0, idx: 0, score: 0, cut: null, img: null, word: null, pieces: [], left: 0,
+  const G = { screen: 'title', tok: 0, order: [], lesson: 1, level: 0, idx: 0, score: 0, cut: null, img: null, word: null, pieces: [], left: 0,
     top: 0, drag: null, busy: true, timers: [], hintAt: 0 };
   const wait = ms => new Promise(r => setTimeout(r, FAST ? Math.min(ms, 60) : ms));
   const alive = tok => tok === G.tok;
@@ -176,6 +193,10 @@
     let pips = tab.querySelector('.pips');
     if (!pips) { tab.insertAdjacentHTML('beforeend', '<span class="pips" aria-hidden="true"></span>'); pips = tab.querySelector('.pips'); }
     pips.innerHTML = G.order.map((w, i) => `<i class="${i < G.idx ? 'done' : i === G.idx ? 'cur' : ''}"></i>`).join('');
+    // the lesson: a tab like it on the other side of the logo — LESSON n and the lesson's letters (Mm, Aa …)
+    const ln = $('#lessonTabTxt'), lt = $('#lessonTabLtr');
+    if (ln.textContent !== String(LES.n)) { ln.textContent = String(LES.n); lt.textContent = LES.letters; restartAnim(ln, 'bump'); }
+    $('#lessonTab').setAttribute('aria-label', `Lesson ${LES.n} · ${LES.letters}`);
   }
 
   // ── frame lights: bulbs (pink / blue / yellow) with a star at each corner and every few bulbs ─────────────
@@ -290,38 +311,60 @@
   const PP = window.PhonicsProgress || null, GAME_ID = 'puzzle';
   const progress = () => (PP ? PP.get(GAME_ID) : { level: null, maxLevel: null, best: {} });
   const gridOf = L => `<span class="grid" style="--c:${L.cols};--r:${L.rows}">${'<i></i>'.repeat(L.cols * L.rows)}</span>`;
-  // the learning level (the lesson) is FP.K.U1L1 only so far; the game levels run inside it. A next lesson pack starts again
-  // at the easy end (level 1) — the hook: the record keeps the lesson its level belongs to, a different one resets it.
-  const LESSON = PACK.pack || 'FP.K.U1L1', RUN_KEY = 'pp.level.v1';   // { lesson, poor: poor games in a row }
-  let run = { lesson: LESSON, poor: 0 };
-  try { const r = JSON.parse(localStorage.getItem(RUN_KEY) || 'null'); if (r && typeof r === 'object') run = { lesson: r.lesson || LESSON, poor: +r.poor || 0 }; } catch (e) { /* storage off */ }
+  // two axes (phonics-kit 공통 규칙: 레벨): the learning level = the lesson (1-10), the game levels (LEVELS) run inside it.
+  // A good game at a lesson's last level goes on to the next lesson at level 1 (easy again); after Lesson 10's last level
+  // it stays there. Never back to an earlier lesson. The step is the shared record's level (as before); the lesson is
+  // kept here — an old save ({ lesson: 'FP.K.U1L1' }, level k) is Lesson 1 at level k.
+  const RUN_KEY = 'pp.level.v1';   // { lesson: n, poor: poor games in a row }
+  let run = { lesson: 1, poor: 0 };
+  try {
+    const r = JSON.parse(localStorage.getItem(RUN_KEY) || 'null');
+    if (r && typeof r === 'object') {
+      const n = typeof r.lesson === 'number' ? r.lesson : (LESSONS.find(L => L.pack === r.lesson) || LESSONS[0]).n;
+      run = { lesson: lessonOf(n).n, poor: +r.poor || 0 };
+    }
+  } catch (e) { /* storage off */ }
   const saveRun = () => { try { localStorage.setItem(RUN_KEY, JSON.stringify(run)); } catch (e) { /* storage off */ } };
-  if (run.lesson !== LESSON) { run = { lesson: LESSON, poor: 0 }; saveRun(); if (PP) PP.setLevel(GAME_ID, 1); }   // a new lesson: level 1
-  /** the level START plays: the saved one (or ?level=n for QA) */
+  /** the lesson START plays: the saved one (or ?lesson=n for QA) */
+  const savedLesson = () => lessonOf(Q.get('lesson') ? +Q.get('lesson') : run.lesson).n;
+  /** the level START plays: the saved one (or ?step=n / ?level=n for QA) */
   function savedLevel() {
-    const n = Q.get('level') ? +Q.get('level') : (progress().level || 1);
+    const q = Q.get('step') || Q.get('level');
+    const n = q ? +q : (progress().level || 1);
     return Math.min(LEVELS.length - 1, Math.max(0, (n || 1) - 1));
   }
-  /** the next game's level from its stars a picture: 2+ = up (the top level repeats), under 1.5 twice in a row = one down
-   *  (never below level 1), else the same level again */
-  function judgeGame(avg) {
-    const top = LEVELS.length - 1;
-    if (avg >= 2) { run.poor = 0; return G.level < top ? { to: G.level + 1, kind: 'up' } : { to: top, kind: 'top' }; }
-    if (avg >= 1.5) { run.poor = 0; return { to: G.level, kind: 'same' }; }
-    if (++run.poor < 2) return { to: G.level, kind: 'same' };
-    run.poor = 0;
-    return G.level > 0 ? { to: G.level - 1, kind: 'down' } : { to: 0, kind: 'same' };
+  /** play lesson n: its words (and its sound clips ready) */
+  function useLesson(n) {
+    LES = lessonOf(n); WORDS = LES.words; G.lesson = LES.n;
+    if (S.preload) S.preload(['s:' + LES.sound, ...WORDS.map(w => 'w:' + w.w)]);
   }
-  // the pictures: every game deals the next 3 of a shuffled deck of all the m-words kept on this device (Magic Block's
-  // pj.mdeck.v1), so every word comes round before any comes again; ?words=a,b,… (QA) deals that list in order instead
-  const DECK_KEY = 'pp.mdeck.v1';
+  /** the next game's lesson + level from its stars a picture: 2+ = up (past the last level: the next lesson at level 1;
+   *  Lesson 10's last level repeats), under 1.5 twice in a row = one level down (never below level 1, never an earlier
+   *  lesson), else the same level again */
+  function judgeGame(avg) {
+    const top = LEVELS.length - 1, l = G.lesson;
+    if (avg >= 2) {
+      run.poor = 0;
+      if (G.level < top) return { to: G.level + 1, lesson: l, kind: 'up' };
+      return l < LAST ? { to: 0, lesson: l + 1, kind: 'lesson' } : { to: top, lesson: l, kind: 'top' };
+    }
+    if (avg >= 1.5) { run.poor = 0; return { to: G.level, lesson: l, kind: 'same' }; }
+    if (++run.poor < 2) return { to: G.level, lesson: l, kind: 'same' };
+    run.poor = 0;
+    return G.level > 0 ? { to: G.level - 1, lesson: l, kind: 'down' } : { to: 0, lesson: l, kind: 'same' };
+  }
+  // the pictures: every game deals the next 3 of a shuffled deck of the lesson's words kept on this device (Magic Block's
+  // pj.mdeck.v1; one deck a lesson, Lesson 1's keeps its old key), so every word comes round before any comes again;
+  // ?words=a,b,… (QA) deals that list in order instead
+  const deckKey = () => (LES.n === 1 ? 'pp.mdeck.v1' : 'pp.mdeck.v1.L' + LES.n);
   let qWords = 0;
   function nextSet() {
     const byW = new Map(WORDS.map(w => [w.w, w]));
     if (Q.get('words')) {
-      const list = Q.get('words').split(',').filter(w => byW.has(w));
-      return list.length ? Array.from({ length: Math.min(PER, list.length) }, () => byW.get(list[qWords++ % list.length])) : shuffle(WORDS).slice(0, PER);
+      const list = Q.get('words').split(',').filter(w => ALLW.has(w));
+      return list.length ? Array.from({ length: Math.min(PER, list.length) }, () => ALLW.get(list[qWords++ % list.length])) : shuffle(WORDS).slice(0, PER);
     }
+    const DECK_KEY = deckKey();
     let deck = [];
     try { deck = (JSON.parse(localStorage.getItem(DECK_KEY) || '[]') || []).filter((w, i, a) => byW.has(w) && a.indexOf(w) === i); } catch (e) { deck = []; }
     const set = [];
@@ -356,7 +399,7 @@
   }
   /** START: the saved level, the star total from 0, the explanation on this first game */
   function newGame() {
-    G.level = savedLevel(); G.stars = 0; G.taught = false;
+    useLesson(savedLesson()); G.level = savedLevel(); G.stars = 0; G.taught = false;
     setRib(E.score, 0);
     dealGame();
   }
@@ -404,8 +447,9 @@
   }
   async function startPuzzle() {
     const tok = ++G.tok;
-    if (G.idx === 0) {                                // a game begins: the record keeps its level (the title continues from it)
+    if (G.idx === 0) {                                // a game begins: the record keeps its lesson + level (the title continues from it)
       if (PP && progress().level !== G.level + 1) PP.setLevel(GAME_ID, G.level + 1);
+      if (run.lesson !== G.lesson) { run.lesson = G.lesson; saveRun(); }
       G.jumpTold = false;                             // the jump guide: once a game (phonics-kit common rule)
     }
     clearTimers(); endDragSilently(); S.stopVoice(); S.resetSnap();
@@ -670,7 +714,7 @@
     showBookCount();
   }
   function showBookCount() {
-    const n = WORDS.filter(x => stickers[x.w] > 0).length;
+    const n = lessonOf(bookPage).words.filter(x => stickers[x.w] > 0).length;
     $('#btnDecor').disabled = !n;   // (no count anywhere — user: "타이틀 옆에 갯수는 삭제해")
   }
   function resetPicStars() { G.picStars = [false, false, false]; picStarsEl.classList.remove('show'); picStarsEl.querySelectorAll('i').forEach(i => i.classList.remove('on')); }
@@ -826,7 +870,7 @@
   /** the word with its m in pink, "/m/ /m/ word" from the pack, then the child says it, then Next */
   async function wordStep(tok) {
     const w = G.word.w;
-    E.word.innerHTML = `<div class="word"><b>${w[0]}</b>${w.slice(1)}</div><button class="snd" aria-label="Listen: ${w}">${SPK}</button>`
+    E.word.innerHTML = `<div class="word">${marked(w, LES)}</div><button class="snd" aria-label="Listen: ${w}">${SPK}</button>`
       + (canSpeak() ? `<button class="mic idle" aria-label="Say it">${MIC}</button><button class="jump" aria-label="Jump">${JUMP}</button>` : '');
     G.jumped = false;
     E.word.querySelector('.snd').addEventListener('click', (e) => { e.stopPropagation(); if (!G.listening) chant(w); });
@@ -927,9 +971,9 @@
     const word = E.word.querySelector('.word'), m = word && word.querySelector('b');
     const hop = el => el && restartAnim(el, 'say');
     S.stopVoice();
-    // the letter hops on each /m/, the word on the word
+    // the letter hops on each /m/ (the lesson's sound), the word on the word
     hop(m); setTimeout(() => hop(m), 520); setTimeout(() => hop(word), 1050);
-    await S.chant(w);
+    await S.chant(w, LES.sound);
   }
   function pointAt(el) {
     const sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect();
@@ -969,19 +1013,22 @@
     G.tok++; G.busy = true; clearTimers();
     const played = G.order.filter(w => !(G.skipped || []).includes(w.w));    // (a picture that never loaded doesn't count)
     const got = played.reduce((s, w) => s + (G.levelStars[w.w] || 0), 0), avg = got / Math.max(1, played.length);
-    const was = G.level, nx = judgeGame(avg);
+    const was = G.level, wasL = G.lesson, nx = judgeGame(avg);
     // the big stars: a picture's stars on average — 2 big stars and up = the level goes up
     const big = avg >= 2.6 ? 3 : avg >= 2 ? 2 : 1;
-    if (PP) PP.played(GAME_ID, { level: was + 1, stars: got, avgStars: +avg.toFixed(2), levelStars: big, pictures: played.length, jumps: G.jumps || 0, next: nx.to + 1 }, { higher: ['levelStars', 'avgStars'] });
-    G.level = nx.to; saveRun();
-    if (PP && nx.to !== was) PP.setLevel(GAME_ID, nx.to + 1);           // the next game (and the next START) plays it
-    candyText(E.clearTitle, { up: 'LEVEL UP!', top: 'ALL CLEAR!' }[nx.kind] || 'GOOD TRY!');
+    if (PP) PP.played(GAME_ID, { level: was + 1, lesson: wasL, stars: got, avgStars: +avg.toFixed(2), levelStars: big, pictures: played.length, jumps: G.jumps || 0, next: nx.to + 1, nextLesson: nx.lesson }, { higher: ['levelStars', 'avgStars', 'lesson'] });
+    G.level = nx.to; run.lesson = nx.lesson; saveRun();
+    if (nx.lesson !== wasL) useLesson(nx.lesson);                      // the next lesson: its words from the next game on
+    if (PP && (nx.to !== was || nx.lesson !== wasL)) PP.setLevel(GAME_ID, nx.to + 1);   // the next game (and the next START) plays it
+    candyText(E.clearTitle, { up: 'LEVEL UP!', lesson: 'NEXT LESSON!', top: 'ALL CLEAR!' }[nx.kind] || 'GOOD TRY!');
     const tilt = [-3, 2, -2, 3, -2, 2];
     const mini = n => `<span class="mini-stars">${[0, 1, 2].map(i => `<i class="${i < n ? '' : 'off'}"></i>`).join('')}</span>`;
     E.clearPics.innerHTML = played.map((w, i) => `<figure><img src="${w.img}" alt="${w.w}" style="--d:${(0.35 + i * 0.08).toFixed(2)}s;--r:${tilt[i % 6]}deg">${mini(G.levelStars[w.w] || 0)}</figure>`).join('')
-      // LEVEL UP: an arrow on to the new level's piece grid
+      // LEVEL UP: an arrow on to the new level's piece grid; NEXT LESSON: on to the new lesson's letters
       + (nx.kind === 'up' ? `<i class="to-next" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 16.5 12 9 18.5"/></svg></i>`
-        + `<figure class="next-lv" aria-label="Level ${nx.to + 1}"><span class="lv-tile">${gridOf(LEVELS[nx.to])}</span><span class="lv-cap">LEVEL ${nx.to + 1}</span></figure>` : '');
+        + `<figure class="next-lv" aria-label="Level ${nx.to + 1}"><span class="lv-tile">${gridOf(LEVELS[nx.to])}</span><span class="lv-cap">LEVEL ${nx.to + 1}</span></figure>`
+        : nx.kind === 'lesson' ? `<i class="to-next" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 5.5 16.5 12 9 18.5"/></svg></i>`
+        + `<figure class="next-lv" aria-label="Lesson ${nx.lesson}"><span class="lv-tile ltr-tile"><b>${lessonOf(nx.lesson).letters}</b></span><span class="lv-cap">LESSON ${nx.lesson}</span></figure>` : '');
     document.querySelectorAll('.clear-stars i').forEach((st, i) => st.classList.toggle('off', i >= big));
     E.goTxt.textContent = 'Next';
     E.go.setAttribute('aria-label', 'Next game');
@@ -992,7 +1039,7 @@
       const st = document.querySelectorAll('.clear-stars i')[i]; if (!st || st.classList.contains('off') || !E.clear.classList.contains('show')) return;
       const r = st.getBoundingClientRect(); FX.sparkles(r.left + r.width / 2, r.top + r.height / 2, 12, 120, u() / 9); S.sfx('sparkle');
     }, (d + .3) * 1000));
-    setTimeout(() => S.say({ up: 't:level', top: 't:allclear' }[nx.kind] || 't:goodtry'), 700);
+    setTimeout(() => S.say({ up: 't:level', lesson: 't:level', top: 't:allclear' }[nx.kind] || 't:goodtry'), 700);
     return nx;
   }
   E.go.addEventListener('click', () => {
@@ -1002,22 +1049,44 @@
     startPuzzle();
   });
   $('#btnHome').addEventListener('click', () => { S.sfx('tap'); showTitle(); });
-  // ── MY STICKERS (title): all the m-words, finished ones as stickers (gold edge with 3 stars); tap = hear the word ──
+  // ── MY STICKERS (title): a page a lesson — that lesson's words, finished ones as stickers (gold edge with 3 stars); tap =
+  // hear the word. With more than one lesson reached, ‹ › turn the pages and the page's letters (Mm, Aa …) show by the
+  // title; it opens on the lesson being played. ──
   layoutLights($('#bookLights'), 104, 84, 17, 13);
-  function openBook() {
-    S.unlock(); S.sfx('tap');
-    candyText($('#bookTitle'), 'MY STICKERS'); showBookCount();
+  let bookPage = 1;
+  /** the last page: the furthest lesson reached (lessons only go forward; a word in two lessons — cat in 2 and 8 — must not
+   *  open a later page early) */
+  const bookPages = () => run.lesson;
+  function renderBook() {
+    const L = lessonOf(bookPage), pages = bookPages();
+    $('#book').classList.toggle('paged', pages > 1);
+    $('#bookLtr').textContent = L.letters; $('#bookLtr').setAttribute('aria-label', `Lesson ${L.n}`);
+    $('#btnBookPrev').disabled = bookPage <= 1; $('#btnBookNext').disabled = bookPage >= pages;
+    showBookCount();
     const tilt = [-3, 2, -2, 3, -1, 2, 2, -3, 1, -2, 3, -1, -2, 3, -3, 1, 2, -2];
-    $('#bookGrid').innerHTML = WORDS.map((x, i) => {
-      const n = stickers[x.w] || 0, name = `<span class="name"><b>${x.w[0]}</b>${x.w.slice(1)}</span>`;
+    $('#bookGrid').innerHTML = L.words.map((x, i) => {
+      const n = stickers[x.w] || 0, name = `<span class="name">${marked(x.w, L)}</span>`;
       if (!n) return `<div class="sticker empty"><div class="slot">?</div><span class="name">?</span></div>`;
       return `<button class="sticker${n >= 3 ? ' gold' : ''}" data-w="${x.w}" style="--r:${tilt[i % 18]}deg"><img class="pic" src="${x.img}" alt="${x.w}" draggable="false">`
         + `<span class="mini-stars">${[0, 1, 2].map(j => `<i class="${j < n ? '' : 'off'}"></i>`).join('')}</span>${name}</button>`;
     }).join('');
-    $('#bookGrid').querySelectorAll('button.sticker').forEach(b => b.addEventListener('click', () => { restartAnim(b, 'bump'); S.stopVoice(); S.chant(b.dataset.w); }));
+    $('#bookGrid').querySelectorAll('button.sticker').forEach(b => b.addEventListener('click', () => { restartAnim(b, 'bump'); S.stopVoice(); S.chant(b.dataset.w, L.sound); }));
+  }
+  function openBook() {
+    S.unlock(); S.sfx('tap');
+    candyText($('#bookTitle'), 'MY STICKERS');
+    bookPage = bookPages();
+    renderBook();
     restartAnim($('#book'), 'show');
   }
+  function turnBook(d) {
+    const to = Math.min(bookPages(), Math.max(1, bookPage + d));
+    if (to === bookPage) return;
+    S.sfx('tap'); S.stopVoice(); bookPage = to; renderBook(); restartAnim($('#bookGrid'), 'turn');
+  }
   $('#btnBook').addEventListener('click', openBook);
+  $('#btnBookPrev').addEventListener('click', () => turnBook(-1));
+  $('#btnBookNext').addEventListener('click', () => turnBook(1));
   $('#btnBookClose').addEventListener('click', () => { S.sfx('tap'); S.stopVoice(); $('#book').classList.remove('show'); });
   showBookCount();
 
@@ -1029,10 +1098,12 @@
   const decorEl = $('#decor'), decorTray = $('#decorTray'), decorList = $('#decorList');
   const MAX_DECALS = 40, SW = 177.78;
   let decals = [];
-  try { decals = (JSON.parse(localStorage.getItem('ppDecor') || '[]') || []).filter(d => d && WORDS.some(x => x.w === d.w)); } catch (e) { decals = []; }
-  const saveDecor = () => { try { localStorage.setItem('ppDecor', JSON.stringify(decals.map(({ w, x, y, s, r }) => ({ w, x, y, s, r })))); } catch (e) { /* storage off */ } };
+  try { decals = (JSON.parse(localStorage.getItem('ppDecor') || '[]') || []).filter(d => d && ALLW.has(d.w)); } catch (e) { decals = []; }
+  // (l = the lesson page it came from: its sound is chanted when it is tapped; old stickers have none = Lesson 1)
+  const saveDecor = () => { try { localStorage.setItem('ppDecor', JSON.stringify(decals.map(({ w, l, x, y, s, r }) => ({ w, l, x, y, s, r })))); } catch (e) { /* storage off */ } };
   const decorating = () => app.classList.contains('decor');
-  const wordOf = w => WORDS.find(x => x.w === w);
+  const wordOf = w => ALLW.get(w);
+  const chantDecal = d => S.chant(d.w, lessonOf(d.l || 1).sound);
   const toStage = (cx, cy) => { const r = stage.getBoundingClientRect(), k = r.width / SW; return [(cx - r.left) / k, (cy - r.top) / k]; };
   const clampPos = d => { d.x = Math.min(SW - 3, Math.max(3, d.x)); d.y = Math.min(97, Math.max(3, d.y)); };
   const ICO_X = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></svg>';
@@ -1062,15 +1133,16 @@
     const r = d.el.getBoundingClientRect(); FX.sparkles(r.left + r.width / 2, r.top + r.height / 2, 10, 90, u() / 9);
   }
   const overTray = (cx, cy) => { const r = decorTray.getBoundingClientRect(); return cx > r.left && cx < r.right && cy > r.top && cy < r.bottom; };
+  // the tray holds the stickers of the book page Decorate was pressed on (up to 18, as before)
   function buildDecorTray() {
     const tilt = [-4, 3, -2, 4, -3, 2, 3, -4, 2, -3, 4, -2, -3, 4, -4, 2, 3, -3];
-    decorList.innerHTML = WORDS.map((x, i) => {
+    decorList.innerHTML = lessonOf(bookPage).words.map((x, i) => {
       const n = stickers[x.w] || 0; if (!n) return '';
       return `<button class="dsticker${n >= 3 ? ' gold' : ''}" data-w="${x.w}" style="--r:${tilt[i % 18]}deg" aria-label="${x.w}"><img src="${x.img}" alt="" draggable="false"></button>`;
     }).join('');
   }
   function openDecor() {
-    if (!WORDS.some(x => stickers[x.w] > 0)) return;
+    if (!lessonOf(bookPage).words.some(x => stickers[x.w] > 0)) return;
     S.sfx('tap'); S.stopVoice(); $('#book').classList.remove('show');
     buildDecorTray(); select(null); app.classList.add('decor');
     E.titleHand.classList.add('leave');
@@ -1119,7 +1191,7 @@
     if (DG.kind === 'new' && !DG.d) {             // out of the tray: the sticker comes up under the finger
       if (decals.length >= MAX_DECALS) { restartAnim(DG.btn, 'nope'); S.sfx('boing'); DG = null; return; }
       const [px, py] = toStage(e.clientX, e.clientY);
-      const d = { w: DG.w, x: px, y: py, s: 1, r: (Math.random() * 16 - 8) }; decals.push(d); makeDecal(d);
+      const d = { w: DG.w, l: bookPage, x: px, y: py, s: 1, r: (Math.random() * 16 - 8) }; decals.push(d); makeDecal(d);
       select(d); d.el.classList.add('drag'); DG.d = d; DG.ox = 0; DG.oy = 0; S.sfx('pick');
     }
     const d = DG.d, [px, py] = toStage(e.clientX, e.clientY);
@@ -1133,13 +1205,13 @@
     if (g.kind === 'new' && !g.d) {               // a tap on a tray sticker: it lands somewhere on the screen
       if (cancel) return;
       if (decals.length >= MAX_DECALS) { restartAnim(g.btn, 'nope'); S.sfx('boing'); return; }
-      const d = { w: g.w, x: 26 + Math.random() * (SW - 52), y: 22 + Math.random() * 44, s: 1, r: Math.random() * 20 - 10 };
-      decals.push(d); makeDecal(d); select(d); stickFx(d); saveDecor(); S.chant(d.w);
+      const d = { w: g.w, l: bookPage, x: 26 + Math.random() * (SW - 52), y: 22 + Math.random() * 44, s: 1, r: Math.random() * 20 - 10 };
+      decals.push(d); makeDecal(d); select(d); stickFx(d); saveDecor(); chantDecal(d);
       return;
     }
     const d = g.d; d.el.classList.remove('drag');
     if (!cancel && g.moved && overTray(e.clientX, e.clientY)) return peel(d);   // dragged back onto the tray = peeled off
-    if (!g.moved && g.kind === 'move') { restartAnim(d.el, 'bump'); S.stopVoice(); S.chant(d.w); return; }   // tap = hear it
+    if (!g.moved && g.kind === 'move') { restartAnim(d.el, 'bump'); S.stopVoice(); chantDecal(d); return; }   // tap = hear it
     clampPos(d); paintDecal(d); stickFx(d); saveDecor();
   }
   addEventListener('pointerup', e => endDecorDrag(e, false));
@@ -1182,7 +1254,7 @@
     endDrag(x, y);
     return true;
   }
-  window.__pp = { G, E, startGame, showTitle, startPuzzle, solveOne, beginDrag, moveDrag, endDrag, gameEnd, levelClear: gameEnd, LEVELS, run: () => run, fake, judgeSpeech, setFace, openBook, earnStar, openDecor, closeDecor, decals: () => decals };
+  window.__pp = { G, E, startGame, showTitle, startPuzzle, solveOne, beginDrag, moveDrag, endDrag, gameEnd, levelClear: gameEnd, LEVELS, LESSONS, lesson: () => LES, words: () => WORDS, run: () => run, fake, judgeSpeech, setFace, openBook, turnBook, earnStar, openDecor, closeDecor, decals: () => decals };
   showTitle();
   window.__ready = true;
 })();

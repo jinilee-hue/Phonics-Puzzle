@@ -6,7 +6,7 @@
 <title>Phonics Puzzle</title>
 <link rel="stylesheet" href="css/font.css?v=54832f73">
 <link rel="stylesheet" href="css/font-ko.css?v=f86c6c2b">
-<link rel="stylesheet" href="css/style.css?v=7800ff8c">
+<link rel="stylesheet" href="css/style.css?v=79e73b12">
 <!-- the "turn your phone sideways" hint is for phones only: an iPad's narrow Split View / Slide Over pane looks like an
      upright phone to the CSS query, so a screen whose short side is over 500 px (every tablet) never shows it -->
 <style>.not-phone .rotate-hint { display: none !important; }</style>
@@ -34,6 +34,8 @@
     <!-- the level on a tab on the board's top edge (user picked C of three; kept on the top edge) — shown only, never picked
          (user 2026-11-22: "레벨 고르기 없이"): LEVEL n, its piece grid and a dot per picture of the game (game.js showLevel) -->
     <div class="game-el board-tab" id="boardTab"><small>LEVEL</small><b id="boardTabTxt">1</b></div>
+    <!-- the lesson (FPR K Lessons 1-10) on a tab like LEVEL's on the other side of the logo: LESSON n + the lesson's letters -->
+    <div class="game-el board-tab lesson-tab" id="lessonTab" aria-label="Lesson 1 · Mm"><small>LESSON</small><b id="lessonTabTxt">1</b><span class="ltr" id="lessonTabLtr">Mm</span></div>
     <!-- the tutor (the user's bunny), left of the board, pointing at it: layers from tools/build_tutor.py (ears behind the body
          so they can wiggle) + new SVG eyes (white, iris, light) that blink and look at the pieces -->
     <div class="game-el tutor" id="tutor">
@@ -141,14 +143,15 @@
       <div class="clear-stars" aria-hidden="true"><i></i><i></i><i></i></div>
     </div>
   </div>
-  <!-- my sticker book: every m-word picture finished becomes a sticker (gold edge with 3 stars); tap one to hear it -->
+  <!-- my sticker book: every picture finished becomes a sticker (gold edge with 3 stars); tap one to hear it. A page a lesson:
+       ‹ › and the page's letters show once a second lesson is reached (#book.paged) -->
   <div class="overlay" id="book" aria-live="polite">
     <div class="clear-card book-card">
       <div class="lights" id="bookLights" aria-hidden="true"></div>
       <div class="clear-panel book-panel">
-        <div class="book-head"><div class="clear-title candy-txt book-title" id="bookTitle">MY STICKERS</div></div>
+        <div class="book-head"><span class="book-ltr" id="bookLtr" aria-label="Lesson 1">Mm</span><div class="clear-title candy-txt book-title" id="bookTitle">MY STICKERS</div></div>
         <div class="book-grid" id="bookGrid"></div>
-        <div class="clear-btns book-btns"><button class="pill-btn go" id="btnDecor" aria-label="Decorate the title with stickers"><svg viewBox="0 0 24 24"><path d="M13.5 20.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5h10A3.5 3.5 0 0 1 20.5 7v6.5"/><path d="M13.5 20.5c0-3.9 3.1-7 7-7z"/><path d="m10.5 7.6.9 1.9 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg><span>Decorate</span></button></div>
+        <div class="clear-btns book-btns"><button class="sysbtn book-nav" id="btnBookPrev" aria-label="Previous lesson"><svg viewBox="0 0 24 24"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button><button class="pill-btn go" id="btnDecor" aria-label="Decorate the title with stickers"><svg viewBox="0 0 24 24"><path d="M13.5 20.5H7A3.5 3.5 0 0 1 3.5 17V7A3.5 3.5 0 0 1 7 3.5h10A3.5 3.5 0 0 1 20.5 7v6.5"/><path d="M13.5 20.5c0-3.9 3.1-7 7-7z"/><path d="m10.5 7.6.9 1.9 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/></svg><span>Decorate</span></button><button class="sysbtn book-nav" id="btnBookNext" aria-label="Next lesson"><svg viewBox="0 0 24 24"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button></div>
       </div>
       <button class="sysbtn book-close" id="btnBookClose" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
     </div>
@@ -160,19 +163,19 @@
   <p>Turn your phone sideways</p>
 </div>
 
-<script src="js/words.js?v=1077ea2c"></script>
-<script src="js/voice.js?v=e7555959"></script>
+<script src="js/words.js?v=afdd772f"></script>
+<script src="js/voice.js?v=604de4c9"></script>
 <script src="js/voice-data.js?v=477bced2"></script>
 <script src="js/bgm-data.js?v=21e1fe12" onerror="void 0"></script>
-<script src="js/audio.js?v=a9dfa472"></script>
+<script src="js/audio.js?v=298ba595"></script>
 <script src="js/mic.js?v=c006c4c6"></script>
-<script src="js/phonics-api.js?v=45656529"></script>
-<script src="js/stt.js?v=0ca43af3"></script>
+<script src="js/phonics-api.js?v=b06f7bd0"></script>
+<script src="js/stt.js?v=0561c686"></script>
 <script src="vendor/three.iife.js"></script>
 <script src="js/candyfx.js?v=862b486b"></script>
 <script src="js/jigsaw.js?v=9c864933"></script>
 <script src="js/fx.js?v=78baa07e"></script>
 <script src="js/phonics-progress.js?v=48b311dc"></script>
-<script src="js/game.js?v=c8db6209"></script>
+<script src="js/game.js?v=48c84dbc"></script>
 </body>
 </html>
