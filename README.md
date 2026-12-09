@@ -2,7 +2,7 @@
 
 교재 **FPR K Lesson 1 (Mm) → Lesson 10 (Dd)** 레슨팩(`../공통자료/<tb_id>-lesson-pack`)의 그림 단어로 만든 직소 퍼즐.
 레슨마다 그 소리의 단어(phonics-kit `tools/lessons.py` targets)를 쓰고, 잘하면 레슨 안의 조각 단계가 오르다가 다음 레슨으로 이어진다(2026-12-08).
-그림은 레슨팩 단어 그림을 놀이방과 같은 밝은 파스텔 장면 안에 앉힌 것(단어마다 다른 장소)이다. 그림이 먼저 보이고 단어를 들려준 뒤 조각으로 흩어져 PIECES 트레이로 날아간다. 흐린 그림 위에 조각을 끌어다 맞추면
+그림은 레슨팩 단어 그림을 놀이방과 같은 밝은 파스텔 장면 안에 앉힌 것(단어마다 따로 만든 장면)이다. 그림이 먼저 보이고 단어를 들려준 뒤 조각으로 흩어져 PIECES 트레이로 날아간다. 흐린 그림 위에 조각을 끌어다 맞추면
 색 폭발·별·음표·+100. 다 맞추면 이음새가 사라지고 단어(m은 분홍)와 "/m/ /m/ 단어" 챈트(팩 음성) → 아이가 단어를 말한다
 (맞으면 금색 마이크, 두 번 놓쳐도 "잘했어!" 하고 넘어감, 마이크를 누르면 다시 시도) → 다음.
 
@@ -64,13 +64,18 @@ URL: `?fast=1`(연출 단축) `?lesson=1…10`·`?step=1…6`(=`?level`, START�
 | `js/audio.js` | 팩 음성(단어·/m/), 합성 효과음(스냅은 조각마다 음이 올라감), 배경음악 |
 
 ## 생성물 (손으로 고치지 말 것)
-- `assets/pics/*.webp`, `js/words.js` ← `U2NET_HOME=~/.cache/rembg uv run --with "rembg[cpu]" --with pillow --with numpy --with scipy python tools/build_pics.py`
-  (L1: `assets/scenes/<단어>.jpg` 파스텔 장면을 1200×1000으로 맞춰 자른다. 장면 파일은 이 스크립트가 그리지 않는다.
-  L2-10: 팩의 누끼 그림을 `assets/places/<장소>.jpg`의 바닥에 그림자와 함께 세운다 — 단어별 장소 = `PLACE` 표.
-  가장자리에서 잘린 그림(sip·toe·hit·cut·dip)은 그 변을 액자 변에 붙인다. 자기 배경을 가진 그림은 이름이 아니라 검사로 찾아(모서리 불투명,
-  또는 불투명한 부분의 40% 넘게가 rembg 매트로 배경 — 매트 캐시 `design/work/mattes`) 배경을 잘라 낸다: 단색 배경은 가장자리에서 채워 지우고
-  (see의 흰 하늘), 그 밖엔 주인공 위쪽의 배경 조각만(nap의 창문; 아래의 침대·의자·흙은 남김). 단색이 아닌 전체 배경이면 그림 자체를 퍼즐 그림으로.)
-- `assets/places/*.jpg` ← `tools/build_places.py`(L1 장면 16장에서 m 물체를 rembg로 찾아 LaMa로 지운 빈 장소; mail·map은 얼룩이 남아 뺌)
+- `assets/pics/*.webp`, `js/words.js` ← `uv run --with pillow python tools/build_pics.py`
+  (L1-10 모두 `assets/scenes/<단어>.jpg` 장면을 1200×1000으로 맞춰 자를 뿐, 장면을 그리지 않는다. L1 18장은 손으로 만든 장면.)
+- `assets/scenes/<L2-10 단어>.jpg` (80장, 2026-12-09 사용자: "단어마다 새로 만들어") ←
+  `U2NET_HOME=~/.cache/rembg uv run --with "rembg[cpu]" --with pillow --with numpy --with scipy python tools/build_scenes.py [단어…]`
+  배경 = 단어마다 Figma AI(`gpt-image-2.5-flare`, 1200×1000 요청)로 그린 빈 장소 `design/work/scene_bg/<단어>.png`(로컬, 저장소 밖).
+  프롬프트 = `STYLE`(L1 같은 파스텔 3D 클레이 장난감 세상) + 단어별 `SETTING`(장소·소품 1-2개, 물체 이름은 안 씀) + 가운데 비워 두기 + 글자·사람·동물 없음
+  (`--prompt`로 출력). 물체 = 팩 그림 그대로(모양·색 안 바꿈), 부드러운 접지 그림자와 함께 가운데에 — 자리·크기 = `SPOT`(기본 바닥 880, 높이 62%),
+  눕힌 물건(포크·빗·자 등)과 벽에 건 것(dry)은 `FLAT` 그림자, 떠 있는 것(sun·pop·nose·lip·fin·fish·feather·dry)은 바닥 없음,
+  tie는 배경의 벽 못에 고리를 건다(`HANG`). 가장자리에서 잘린 그림(sip·toe·hit·cut·dip, cook은 앞치마 끝 = `FORCE_CUT`)은 그 변을 액자 변에 붙인다.
+  자기 배경을 가진 그림은 검사로 찾아(모서리 불투명, 또는 불투명한 부분의 40% 넘게가 rembg 매트로 배경 — 매트 캐시 `design/work/mattes`)
+  배경을 잘라 낸다: see의 흰 하늘, nap의 창문. 누끼 둘레에 흐린 안개가 남은 그림(pat·tail·tub·paint)은 그 안개만 지운다(`dehaze`).
+  배경을 다시 그리려면 같은 프롬프트로 Figma AI → `design/work/scene_bg/<단어>.png`에 받고 이 스크립트 → `build_pics.py`.
 - `js/voice.js`, `js/voice-data.js`, `assets/voice/*` ← `uv run --with numpy python tools/build_voice.py`
   (`--keep-tutor` = 단어·음가만 다시, 튜터 파일은 그대로. L2-10 단어·음가 `s:a`…`s:d`는 파일로만 두고 레슨이 시작될 때 받는다 — voice-data.js는 L1+튜터 그대로)
   (단어·/m/ = 팩 공식 음성, 튜터 대사 = phonics-api TTS 통합 목소리 + whisper 되읽기 검사 30/30 통과. 키 `~/.config/phonics-api/key` 필요)
