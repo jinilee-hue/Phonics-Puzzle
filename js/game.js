@@ -325,8 +325,14 @@
     }
   } catch (e) { /* storage off */ }
   const saveRun = () => { try { localStorage.setItem(RUN_KEY, JSON.stringify(run)); } catch (e) { /* storage off */ } };
-  /** the lesson START plays: the saved one (or ?lesson=n for QA) */
-  const savedLesson = () => lessonOf(Q.get('lesson') ? +Q.get('lesson') : run.lesson).n;
+  // ?lesson=n — a lesson's own link (Constella content per lesson, user 2026-12-10): the level the child reached in THAT lesson goes on, another lesson's place starts it at level 1; read once,
+  // so the lessons after it follow as usual (with ?step=k for QA: that level)
+  if (Q.get('lesson')) {
+    const n = lessonOf(+Q.get('lesson')).n;
+    if (n !== run.lesson) { run = { lesson: n, poor: 0 }; saveRun(); if (PP && !Q.get('step') && !Q.get('level')) PP.setLevel(GAME_ID, 1); }
+  }
+  /** the lesson START plays: the saved one */
+  const savedLesson = () => run.lesson;
   /** the level START plays: the saved one (or ?step=n / ?level=n for QA) */
   function savedLevel() {
     const q = Q.get('step') || Q.get('level');
