@@ -3,8 +3,8 @@
 교재 **FPR K Lesson 1 (Mm) → Lesson 10 (Dd)** 레슨팩(`../공통자료/<tb_id>-lesson-pack`)의 그림 단어로 만든 직소 퍼즐.
 레슨마다 그 소리의 단어(phonics-kit `tools/lessons.py` targets)를 쓰고, 잘하면 레슨 안의 조각 단계가 오르다가 다음 레슨으로 이어진다(2026-12-08).
 그림은 레슨팩 단어 그림을 놀이방과 같은 밝은 파스텔 장면 안에 앉힌 것(단어마다 따로 만든 장면)이다. 그림이 먼저 보이고 단어를 들려준 뒤 조각으로 흩어져 PIECES 트레이로 날아간다. 흐린 그림 위에 조각을 끌어다 맞추면
-색 폭발·별·음표·+100. 다 맞추면 이음새가 사라지고 단어(m은 분홍)와 "/m/ /m/ 단어" 챈트(팩 음성) → 아이가 단어를 말한다
-(맞으면 금색 마이크, 두 번 놓쳐도 "잘했어!" 하고 넘어감, 마이크를 누르면 다시 시도) → 다음.
+Toy Catch 사탕 파티클(`js/candyfx.js`)·한 음씩 오르는 스냅 소리·토끼 점프. 다 맞추면 이음새가 사라지고 단어(레슨 글자는 분홍)와 "/m/ /m/ 단어" 챈트(그 레슨 음가, 팩 음성) → 아이가 단어를 말한다
+(맞으면 금색 마이크, 두 번 놓치면 "괜찮아, 다음엔 잘할 수 있어!" 하고 넘어감, 마이크를 누르면 다시 시도, 보라 JUMP = 말하기 건너뛰기) → 다음.
 
 ## 별과 스티커북 (점수 대신, 2026-11-22 사용자 선택)
 - 레벨은 고르지 않는다(사용자 2026-11-22: "레벨 고르기 없이"). START는 저장된 레슨·레벨부터 이어 하고, 퍼즐판 왼쪽 위 LEVEL 탭은 표시만 한다(LEVEL n + 조각 격자 + 그림마다 점 3개, 누를 수 없음).
@@ -19,7 +19,7 @@
   두 레슨에 있는 can·cap·cat·fan·fin·fish는 같은 스티커). 스티커북은 레슨 한 쪽씩: 두 번째 레슨에 가면 제목 옆에 그 쪽 글자, Decorate 양옆에 ‹ › 가 생기고,
   지금 레슨 쪽으로 열린다. Decorate 트레이 = 보고 있던 쪽의 스티커(벽 스티커는 `ppDecor`에 l = 레슨 쪽).
 
-- 단어 18개 = 팩에서 그림·공식 음성이 있는 m 단어 전부: 활동 단어(A-HN.TW·A-IN.SI·A-IP.SW) 12 + 소리 분류(A-SS.SO)
+- Lesson 1 단어 18개 = 팩(FP.K.U1L1)에서 그림·공식 음성이 있는 m 단어 전부: 활동 단어(A-HN.TW·A-IN.SI·A-IP.SW) 12 + 소리 분류(A-SS.SO)
   mail·mask·match·mice·mouth + 문장 단어 mug. `my`(기능어, 소녀 그림)는 제외.
 - Lesson 2-10 단어 = kit `lessons.lesson(n)['targets']`(그 레슨 소리 + 팩 그림 + 공식 녹음): L2 short a 14 · L3 s 10 · L4 t 12 · L5 p 7 ·
   L6 n 6 · L7 short i 10 · L8 c 10 · L9 f 8 · L10 d 9. 모음 레슨(a, i)은 단어 속 모음이 분홍(c**a**t, b**i**g), 나머지는 첫 글자.
@@ -28,10 +28,10 @@
 - 디자인 = 사용자 목업 2장(`design/ref_title.png`, `ref_game.png`), 모션 = 참고 영상(`design/ref_motion.mp4`):
   로고 낙하·둥실거림·빛줄기, 배경 별 반짝임·느린 드리프트(마우스 시차), START 반짝임·탭하는 손 → START 금색 반짝이 + 로고가 떠오르며 퇴장
   (색 회오리는 사용자 요청으로 뺌) → 액자 둘레 반짝이 혜성·HUD 팝업·트레이 슬라이드.
-- 버튼 = 사용자 시트 `design/puzzle_assets.png`를 `tools/cut_buttons.py`로 잘라 그대로(`assets/img/ui`): LEVEL 배지·위/아래. 점수 = 시트 트로피(`tools/cut_trophy.py`) + 둥근 상자,
-  소리·나가기·키는 시트의 빈 분홍 젤리 + 같은 아이콘 그림체. 점수·레벨 글자는 빈 리본 위에 실시간으로 쓴다.
-  게임: 왼쪽 레벨·점수, 오른쪽 소리·나가기 / 타이틀: 왼쪽 키, 오른쪽 언어 토글(파닉스 공통 토글, 분홍)·소리·나가기.
-  높이 7.6u, 가장자리 3u(파닉스 공통). 시트의 Home·Restart·뒤로·일시정지·설정·국기는 잘라만 둠.
+- 버튼 = 사용자 시트 `design/puzzle_assets.png`를 `tools/cut_buttons.py`로 자른 것(`assets/img/ui`) 중 지금 쓰는 건 트레이 위/아래뿐이다.
+  점수판 = 별(`clear_star.svg`) + 둥근 상자(이번 게임 합계 + 이 그림의 별 3칸), 소리·나가기·키·스티커북은 CSS로 그린 분홍 젤리 + SVG 아이콘.
+  게임: 왼쪽 별 점수판(레벨은 퍼즐판의 LEVEL 탭), 오른쪽 소리·나가기 / 타이틀: 왼쪽 키·스티커북, 오른쪽 언어 토글(파닉스 공통 토글, 분홍)·소리·나가기.
+  높이 7.6u, 가장자리 3u(파닉스 공통). 시트의 LEVEL 배지·점수 리본·트로피(`tools/cut_trophy.py`)·Home·Restart·뒤로·일시정지·설정·국기는 잘라만 둠.
 - 튜터 = 사용자 토끼(`design/puzzle_tuter.png`). `tools/build_tutor.py`가 몸통·두 귀·두 눈썹으로 나눈다(무손실, 원래 눈·입·눈썹
   자리는 피부로 채움). 눈·입은 SVG(index.html .face): 눈 깜빡임·조각 따라보기, 입은 음성 크기를 따라 벌어짐.
   표정 6가지(smile·happy·wow·wink·cheeky·oops) — 대사마다 바뀌고, 맞히면 happy, 틀리면 oops, 힌트는 cheeky.
@@ -41,27 +41,43 @@
 
 ## 실행
 `실행.command` 더블클릭 (또는 `python3 tools/serve.py 5267` → http://127.0.0.1:5267/).
-URL: `?fast=1`(연출 단축) `?lesson=1…10`·`?step=1…6`(=`?level`, START가 그 레슨·레벨로 — 저장도 됨) `?words=moon,map,…`(이 순서로 3장씩, 덱은 안 건드림).
+URL: `?fast=1`(연출 단축) `?words=moon,map,…`(이 순서로 3장씩, 덱은 안 건드림).
+- `?lesson=1…10` = 레슨 링크(2026-12-10): 저장된 레슨이 그 레슨이면 하던 레벨부터, 다른 레슨에 있던 아이는 그 레슨 레벨 1부터(저장됨).
+  페이지를 열 때 한 번만 읽으므로 그 뒤는 평소처럼 다음 레슨으로 이어진다. 콘스텔라 과별 콘텐츠 'G-Learning · Phonics Puzzle · L<n> <소리>'
+  10개가 이 링크다(목록 `../공통자료/게임_레슨별_링크.csv`).
+- `&step=1…6`(=`?level`, QA): START가 그 레벨로 — 저장도 됨.
 
 ## 발음 판정 = phonics-api (파닉스 공통 규칙)
 - 타이틀 왼쪽 위 열쇠 버튼 → 키 입력(기기·주소마다 한 번, `localStorage.phonics_api_key`). 점: 민트 = 회사 서버 판정, 모래색 = 기기 안 판정.
-  키는 코드·저장소에 넣지 않는다. 팀 키 원문은 `../phonics-api 사용 가이드 (팀 키 포함).html`.
-- 마이크는 START 뒤 한 번 묻는다. 말한 소리 → `/v1/speech/analyze` → `PhonicsAPI.judge`(kit)로 18단어 기대 소리열과 비교,
-  Eye Catch와 같은 규칙(서버가 다른 단어로 들으면 기기 안 whisper도 다른 단어로 들어야 오답). 키 없음·오프라인·혼잡 → 기기 안 whisper.
-- 튜터 대사 EN/KO 15쌍(인사·방법·완성·말해 봐·한 번 더·칭찬 3·잘했어·힌트·앗·레벨 통과·전부 완성·마이크·시작) = 통합 튜터 목소리.
-  언어는 타이틀 국기 토글. 단어·/m/ 소리는 언제나 팩 음성(영어).
+  키는 코드·저장소에 넣지 않는다. 팀 키 원문은 `../공통자료/phonics-api 사용 가이드 (팀 키 포함).html`.
+- 마이크는 START 뒤 한 번 묻는다. 말한 소리 → `/v1/speech/analyze` → `PhonicsAPI.judge`(kit)로 목표 단어와 같은 레슨의 다른 단어들 기대 소리열(`ph`)과 비교.
+  서버가 답하면 그 판정이 최종이다(2026-11-22 사용자: "phonics-api 가 무조건 우선이지" — 기기 안 인식이 뒤집지 않고, 가장 가까운 단어로 봐주던 통과도 없앰).
+  키 없음·오프라인·혼잡·시간 초과로 서버가 못 할 때만 기기 안 whisper(tiny.en)가 판정한다.
+- 너그러운 판정(2026-12-09 사용자: "판정 너무 까다롭게 하지마"): kit `judge`가 아이·한국어 화자의 f~s, f~p, f~th, v~b, v/b~dh, s~th, z~s를
+  가까운 소리(`NEAR`)로 치고, 서버의 맨 'o'(comb, toe)는 ow로 읽는다(`RENAME`). 기기 안 whisper는 복수형과 L2-10 단어의 동음어·숫자 표기(ten = 10)도
+  인정한다(`js/stt.js` `SAME`).
+- 마이크(2026-12-02): 듣는 동안 들어온 소리는 모두 남긴다. 듣기 직전 0.7초 리드인에서만 튜터가 말하는 동안과 그 뒤 0.16초를 빼고, 듣기 전에
+  0.25초 쉬어 튜터 대사·챈트 끝소리가 섞이지 않게 한다. 11-27에 넣은 '튜터 뒤 0.3초 가림'은 바로 이어 말한 단어의 첫소리를 잘라(milk → 'l iy k uw') 이렇게 바꿨다.
+- 튜터 대사 EN/KO 18쌍(인사·방법 2·이번엔 직접·완성·말해 봐·한 번 더·칭찬 3·괜찮아·점프 안내·힌트·앗·레벨 통과·전부 완성·마이크·시작).
+  아이에게 말하듯 다듬었고(2026-11-24), 한국어는 '~해 볼까?' 말투다(2026-12-02: "우리 같이 파닉스 퍼즐 해 볼까?", "괜찮아, 다음엔 잘할 수 있어!").
+  영어 = phonics-api TTS 통합 튜터 목소리(Ava Multilingual을 aiden 높이·빠르기로), 한국어 = ko-KR-SunHi HD +5%(SSML, 2026-12-02 사용자가 다섯 목소리 중
+  고름 — 전에는 Ava가 한국어를 영어 억양으로 읽었다). 언어는 타이틀 국기 토글. 단어·레슨 음가는 언제나 팩 음성(영어).
+- 칭찬은 중요한 순간에만(2026-12-02 사용자: "게임 중간에 독려를 너무 많이 하는것도 학습에 방해"): 칭찬 대사는 한 판의 첫 성공과, 연달아 맞힌 단어가
+  3개가 될 때만 나온다. 못 맞히거나 JUMP하면 연속 수가 0부터. 나머지 성공은 효과음·사탕 파티클·별·금색 마이크만. 그림 완성·결과 카드 대사는 그대로.
 - L2-10 공식 녹음을 같은 판정 경로로(2026-12-08, api 172/172): 제 단어 ok 73/86, 다른 단어로 통과 1(cab→cat). 안 된 13개는 서버가
-  f를 s로(fan·fat·feather·fin·fish), v·b를 dh로(van·bat), toe·comb의 모음을 'o'(ARPABET 밖)로 들은 것 — kit 판정 규칙(NEAR·RENAME) 몫.
+  f를 s로(fan·fat·feather·fin·fish), v·b를 dh로(van·bat), toe·comb의 모음을 'o'(ARPABET 밖)로 들은 것 — 위 너그러운 판정(12-09)이 이 원인에 맞춘 규칙이다.
 - `?debug` = 들린 소리·기대 소리·판정을 화면에 표시(kit), `?log=1` = 콘솔, `?fake=1` = QA(`__pp.fake.push('ok'|'unclear'|'silence')`).
 - `js/mic.js`, `js/stt.js`+`js/stt-worker.js`+`stt/` = Eye Catch 사본, `js/phonics-api.js` = kit 사본(고치지 말고 kit을 고친 뒤 복사).
 
 ## 구조 (빌드 없음, Vanilla JS)
 | 파일 | 역할 |
 |---|---|
-| `js/game.js` | 진행(타이틀 → 전환 → 퍼즐 → 단어 → 레벨 클리어), 드래그·스냅·트레이·힌트 |
+| `js/game.js` | 진행(타이틀 → 전환 → 퍼즐 → 단어 → 결과 카드, 레슨·레벨·레슨 링크), 드래그·스냅·트레이·힌트, 별·스티커북, 튜터 |
 | `js/jigsaw.js` | 조각 자르기(이웃 조각이 같은 곡선을 공유), 조각/가이드/힌트 그리기 |
-| `js/fx.js` | 파티클(반짝이·별·음표·색종이), 액자 혜성, 나선 리본 |
-| `js/audio.js` | 팩 음성(단어·/m/), 합성 효과음(스냅은 조각마다 음이 올라감), 배경음악 |
+| `js/fx.js` | 파티클(반짝이·색종이), 드래그 꼬리, 액자 혜성 |
+| `js/candyfx.js` | 조각 맞춤·단어 성공의 사탕 파티클(Toy Catch 사본, three.js로 3D 스프라이트를 한 번 구움) |
+| `js/audio.js` | 팩 음성(단어·레슨 음가, L2-10은 레슨이 시작될 때 받음), 합성 효과음(스냅은 조각마다 음이 올라감), 배경음악, 음성 크기(토끼 입) |
+| `js/phonics-progress.js` | 파닉스 공통 기록 `phonics.progress`(kit 사본) |
 
 ## 생성물 (손으로 고치지 말 것)
 - `assets/pics/*.webp`, `js/words.js` ← `uv run --with pillow python tools/build_pics.py`
@@ -78,13 +94,18 @@ URL: `?fast=1`(연출 단축) `?lesson=1…10`·`?step=1…6`(=`?level`, START�
   배경을 다시 그리려면 같은 프롬프트로 Figma AI → `design/work/scene_bg/<단어>.png`에 받고 이 스크립트 → `build_pics.py`.
 - `js/voice.js`, `js/voice-data.js`, `assets/voice/*` ← `uv run --with numpy python tools/build_voice.py`
   (`--keep-tutor` = 단어·음가만 다시, 튜터 파일은 그대로. L2-10 단어·음가 `s:a`…`s:d`는 파일로만 두고 레슨이 시작될 때 받는다 — voice-data.js는 L1+튜터 그대로)
-  (단어·/m/ = 팩 공식 음성, 튜터 대사 = phonics-api TTS 통합 목소리 + whisper 되읽기 검사 30/30 통과. 키 `~/.config/phonics-api/key` 필요)
+  (단어·음가 = 팩 공식 음성, 튜터 대사 18쌍 = phonics-api TTS(영어 Ava, 한국어 SunHi HD — phonics-kit `tts_voice.py`), 모두 whisper로 되읽어
+  맞게 들릴 때까지 다시 받음. 키 `~/.config/phonics-api/key`와 video-vision venv 필요)
+- `css/font-ko.css` ← `uv run --with fonttools --with brotli python tools/make_ko_font.py` (이 게임의 한국어 글자로 Jua를 자름, 2026-12-02 —
+  전에는 Croco 사본이라 튜터 대사 32자가 시스템 글꼴로 나왔다. 한국어 대사·화면 글자를 바꾸면 다시 돌린다)
 - `assets/img/*` ← `tools/fill_start.py`(LaMa, START 위 손 지우기) → `tools/cut_art.py`(rembg birefnet: 로고·START·손)
   → `tools/build_art.py`. 배경·로고 = 사용자 파일 `design/puzzle_bg.png`·`design/puzzle_logo.png`(다운로드, 2026-11-21 교체;
   전에는 `tools/clean_bg.py`로 목업에서 UI를 지운 배경과 목업에서 자른 로고)
-- `js/bgm-data.js`, `assets/audio/bgm.mp3` ← `uv run --with numpy --with scipy python tools/make_bgm.py` (C장조 120BPM 자체 곡)
+- `js/bgm-data.js`, `assets/audio/bgm.mp3` ← `uv run --with numpy --with scipy --with pyloudnorm python tools/make_bgm.py`
+  (자체 곡: 디스코 펑크 A장조 120BPM 32초 루프, 악기·믹스 = phonics-kit `bgm_engine`)
 
 ## QA (headless, Playwright 1.62)
+스크립트는 모두 Lesson 1 기준이다(깨끗한 브라우저는 L1에서 시작, word_match·judge_check는 L1 18단어 목록을 씀).
 - `uv run --with playwright==1.62.0 python tools/qa/shot.py <out> [W H]` — 타이틀→전환→퍼즐→드래그→스냅→오답→완성→힌트→클리어 스크린샷
 - `uv run --with playwright==1.62.0 python tools/qa/level3.py <out> W H` — 3×3, 트레이 스크롤, 전부 맞추기
 - `uv run --with playwright==1.62.0 --with pillow python tools/qa/swirl.py <out>` — START 전환 프레임

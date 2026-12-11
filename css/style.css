@@ -1,7 +1,8 @@
 /* Phonics Puzzle — page styles.
  * Sizes: --u = 1 % of a 16:9 screen's height (Toy Catch's unit); the play area (#stage) is 177.78 x 100 u, centred, and
  * its parts sit where the user's mockups put them (design/ref_title.png, ref_game.png: 1536 px high = 100 u).
- * The HUD (score / level left, restart / sound / exit right) hangs at the real screen edges like Toy Catch's top bar:
+ * The HUD (game: the star score left — the level is a tab on the board — sound / exit right; title: key / sticker book
+ * left, language toggle / sound / exit right) hangs at the real screen edges like Toy Catch's top bar:
  * --hb high, 3 u from the top and the side, .17 --hb apart. Colours are tokens here; components only use var(--…). */
 :root {
   --u: min(1vh, calc(100vw / 177.78));

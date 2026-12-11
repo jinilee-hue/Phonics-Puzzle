@@ -4,9 +4,10 @@
 - Lessons 2-10 (js/words.js `lessons`): each word's official recording and the lesson's letter sound (phonemes/<x>.mp3, the
   pack's 음가: s:a, s:s … s:d), trimmed and levelled the same way. They are files only (fetched when their lesson starts);
   voice-data.js keeps Lesson 1 and the tutor lines, as before.
-- TUTOR LINES (EN + KO): phonics-api TTS in the one tutor voice of the phonics games (phonics-kit tts_voice.tutor: Ava
-  Multilingual shaped to the old 'aiden'), every take read back with whisper and retaken until heard right
-  (phonics-kit tutor_takes.best). Needs ~/.config/phonics-api/key and the video-vision venv.
+- TUTOR LINES (EN + KO, 18 each): phonics-api TTS in the tutor voice of the phonics games (phonics-kit tts_voice.tutor:
+  English = Ava Multilingual shaped to the old 'aiden', Korean = the native ko-KR-SunHi HD +5 % via SSML since 2026-12-02),
+  every take read back with whisper and retaken until heard right (phonics-kit tutor_takes.best). Needs
+  ~/.config/phonics-api/key and the video-vision venv.
 Every clip is trimmed and levelled; {key: [file, start s, gain, dur s]} is applied at playback.
 uv run --with numpy python tools/build_voice.py               (everything; the tutor lines need the key + read-back)
 uv run --with numpy python tools/build_voice.py --keep-tutor  (words + letter sounds only; the tutor clips stay as they are)

@@ -1,4 +1,4 @@
-/* Phonics Puzzle (copied from Eye Catch) — microphone. Opened once at START (permission asked then) and kept running, with a 1 s ring buffer:
+/* Phonics Puzzle (copied from Eye Catch) — microphone. Opened once at START (permission asked then) and kept running, with a 1.2 s ring buffer:
  * a child often shouts the word WHILE hitting the button, so a listen started by the button also gets the last
  * 0.7 s before it. One utterance is kept in memory, judged and dropped — nothing is recorded to disk. With a phonics-api
  * key on the device it is sent once to the company server (js/phonics-api.js; the server does not store audio),
@@ -14,8 +14,8 @@
   // judge failed every right answer (official words: alone 6/6, after the tutor's tail 0/6). Only the LEAD-IN leaves out
   // what was heard while the tutor talked and 0.16 s after (speaker latency). The listen itself keeps every frame: masking
   // live frames too (the first fix, 0.3 s after the tutor stopped) cut the first sound off a word said right after the
-  // buzzer, which stops the tutor (user 2026-12-02 "eye catch만 발화 제대로 안먹히는데": 'l iy k uw' for milk). A retry
-  // listen, after a tutor line, also waits a moment first (game.js), so the line's last syllable can't run into it.
+  // buzzer, which stops the tutor (user 2026-12-02 "eye catch만 발화 제대로 안먹히는데": 'l iy k uw' for milk). Every
+  // listen also waits 0.25 s first (game.js listenOnce), so a tutor line's or the chant's last syllable can't run into it.
   const LEAD_TAIL = 8;
   let talkTail = 0;
   const WORKLET = `class EcCap extends AudioWorkletProcessor {

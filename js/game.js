@@ -4,14 +4,17 @@
  * HUD pop, tray slides in) → a game = 3 pictures from the current lesson (FPR K Lessons 1-10, js/words.js: every word of
  * the lesson's sound with a picture, dealt from a per-device deck) at the current level; the levels cut ever more pieces
  * (LEVELS: 2x2 … 5x4) and are never picked — a good game (2+ stars a picture) moves up, past the last level on to the next
- * lesson at 2x2 again, two poor ones in a row move down. Each puzzle: the picture shows and its word is said, it breaks
- * into pieces that fly into the PIECES tray, the child drags them onto the faint picture (snap = colour burst, stars,
- * notes, +100). Done: the seams vanish, the word shows with the lesson's letter in pink and "/m/ /m/ word" (the lesson's
+ * lesson at 2x2 again, two poor ones in a row move down. ?lesson=n (the lesson's own link) goes on in that lesson, or
+ * starts it at 2x2. Each puzzle: the picture shows and its word is said, it breaks
+ * into pieces that fly into the PIECES tray, the child drags them onto the faint picture (snap = a note up the scale,
+ * a candy burst from js/candyfx.js, the bunny hops). Done: the seams vanish, the word shows with the lesson's letter in pink and "/m/ /m/ word" (the lesson's
  * sound) is chanted (pack audio),
  * then the child SAYS the word (mic opened once at START): the company phonics-api judges it when this device has a key
- * (title, top left; same judging as Eye Catch), else the on-device whisper; right = gold mic + bonus, two misses = "good
- * try" — never a dead end. Then Next. After 3 pictures: the result card (LEVEL UP! / GOOD TRY! / ALL CLEAR! at the top).
- * Tutor lines (EN/KO by the title toggle) = phonics-api TTS in the unified tutor voice (tools/build_voice.py).
+ * (title, top left) and its verdict is final; the on-device whisper only when the server can't (no key, offline, busy,
+ * timeout); right = gold mic + the picture's third star, two misses = "good try" — never a dead end; JUMP skips the word.
+ * Then Next. After 3 pictures: the result card (LEVEL UP! / NEXT LESSON! / ALL CLEAR! / GOOD TRY! at the top).
+ * Tutor lines (EN/KO by the title toggle, tools/build_voice.py): English in the unified tutor voice (Ava), Korean in
+ * ko-KR-SunHi HD; praise lines only at the moments that matter (praiseNow).
  */
 (function () {
   'use strict';

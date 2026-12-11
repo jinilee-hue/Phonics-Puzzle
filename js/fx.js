@@ -1,7 +1,8 @@
-/* Phonics Puzzle — particles on one full-window canvas (#fx): sparkles, little stars, music notes, confetti, glow dots.
+/* Phonics Puzzle — particles on one full-window canvas (#fx): sparkles, confetti, glow dots.
  * Sprites are drawn once into small canvases and stamped with drawImage (cheap enough for a few hundred at once).
- * The motions follow the reference video: the sparkle trail behind a dragged piece, the burst of stars and notes when
- * a piece snaps, the sparkle comets running round the frame.
+ * The motions follow the reference video: the sparkle trail behind a dragged piece, sparkle bursts (START, a star
+ * earned, the result card's stars), the sparkle comets running round the frame. A piece's snap burst is js/candyfx.js
+ * (Toy Catch's candy burst); the star and note sprites below are left from the first snap burst and no longer used.
  */
 (function () {
   'use strict';

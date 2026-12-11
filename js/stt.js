@@ -1,13 +1,14 @@
 /* Phonics Puzzle (copied from Eye Catch) — on-device speech recognition (whisper tiny.en on ONNX Runtime WASM in a worker): the BACKUP judge.
- * The company phonics-api judges first when this device has a key (js/phonics-api.js, game.js judgeSpeech).
+ * The company phonics-api judges first when this device has a key (js/phonics-api.js, game.js judgeSpeech) and its
+ * verdict is final: this one judges only when the server can't (no key, offline, busy, timeout).
  * The worker is Phonics Match's built sttWorker (js/stt-worker.js; source: Phonics-Match src/core/sttWorker.ts +
  * sttCheck.ts): it loads the model from ./stt/models and the runtime from ./stt/ort — nothing comes from outside and
- * the child's audio never leaves the page. Needs http(s): from file:// there is no worker, and the game lets the
- * player tap the picture instead.
+ * the child's audio never leaves the page. Needs http(s): from file:// there is no worker, so without a phonics-api key
+ * the word step has no mic (game.js canSpeak) — just Next, no word star.
  *
- * judge(pcm16k, target, rivals) -> 'ok' | 'wrong' | 'unclear' | null (no recogniser)
- *   ok      = the worker's reading check passes, or the target scores best of all the pictures on the table
- *   wrong   = it heard another picture's word (exactly, or that word clearly beats the target)
+ * judge(pcm16k, target, rivals) -> 'ok' | 'wrong' | 'unclear' | null (no recogniser); rivals = the lesson's other words
+ *   ok      = whisper wrote the word (or its plural, or a spelling in SAME), or the target scores best of the lesson's words
+ *   wrong   = it heard another word of the lesson (exactly, or that word clearly beats the target)
  *   unclear = speech, but neither
  */
 (function () {
